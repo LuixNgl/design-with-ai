@@ -279,6 +279,18 @@ USER: Yes / Clear / Got it / Any questions
 
 ---
 
+## Your turn
+
+Now that you know what it can do, good time to try it yourself. Ask me for 2 or 3 changes to your design: tweak colours, move elements, change typography, reorganise something... Think of it as directing a junior designer.
+
+STOP: Let me know when you're done experimenting and ready to move on.
+
+USER: Done / Let's continue / Next
+
+ACTION: Execute whatever changes the student requests using MCP tools. If they ask for something beyond capabilities, explain the limitation and suggest an alternative. Don't limit the number of changes — let them explore. When they say they want to continue, move to the next section.
+
+---
+
 ## Using it outside the course
 
 Now that you're set up, I want to make sure you can use this on your own whenever you want.

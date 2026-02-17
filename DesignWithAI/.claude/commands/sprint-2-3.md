@@ -100,6 +100,7 @@ Here are some tools worth investigating on your own:
 - **[FlutterFlow](https://flutterflow.io)** — No-code apps with visual interface
 - **[Manus](https://manus.im)** — Product-focused AI
 - **ai.to.design** — The new plugin from the creators of html.to.design for working with prompts directly in Figma. Launched in early 2026 with mixed initial reviews, but keep an eye on how it evolves
+- **[Figma Console MCP](https://github.com/southleft/figma-console-mcp)** — Another option for connecting AI with Figma, more geared towards design systems: variable management, tokens, components, and plugin debugging
 - **Other IDEs** — VS Code, Windsurf, Google Antigravity... the ecosystem keeps growing
 - **Notion + Figma Make** — Automatically prototype PRDs ([see video](https://www.youtube.com/watch?v=Pbe7rC2fMJg&list=PLMs9KUTRYQvDjTZxB8kvHDU5eMY2GNaTX&index=20))
 
