@@ -130,6 +130,8 @@ STOP: Have you run the command and come back with `claude --continue`?
 
 USER: Yes / Done / Ready / [Problem]
 
+ACTION: When the student exited with `/exit`, the socket server from Step 1 was killed (that's normal). Check with `curl -s http://localhost:3055/status`. If it doesn't respond, restart it in Bash with `run_in_background: true` running `cd [CHOSEN_PATH] && bun run socket`. Wait until it responds before continuing.
+
 ## [If MCP command has problems]
 
 ACTION: Diagnose:
@@ -415,6 +417,7 @@ USER: /sprint-2-3
 - This command clones the repo, installs dependencies, builds, and starts the websocket server
 - Verify the server is ready with `curl -s http://localhost:3055/status` — repeat every 5-10 seconds until it responds
 - If npx asks for interactive install confirmation, it may need to run without background first. In that case, run normally, wait for it to complete, and if it blocks the terminal, kill it and restart with `cd [PATH] && bun run socket` in background
+- **Server dies on `/exit`:** When the student exits with `/exit` to run `claude mcp add` and returns with `claude --continue`, the socket server is no longer running. It must be restarted before verifying `/mcp` or connecting to Figma
 - If the server goes down during the sprint, restart with: `cd [CHOSEN_PATH] && bun run socket` in Bash with `run_in_background: true`
 
 ### OS Detection
