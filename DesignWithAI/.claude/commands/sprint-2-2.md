@@ -83,7 +83,7 @@ Now the Figma part. This plugin isn't in the Figma store — that's why we downl
 1. Open **Figma Desktop** (important: the desktop app, not the web version)
 2. Open or create any Figma Design file (the plugins menu only appears with a document open)
 3. Menu: **Plugins** → **Development** → **Import plugin from manifest...**
-4. Navigate to the plugin folder and select:
+4. Navigate to the plugin folder and select the file (careful — don't pick the first `manifest.json` you find):
    `[CHOSEN_PATH]/claude-talk-to-figma-mcp/src/claude_mcp_plugin/manifest.json`
 5. Confirm **"Claude MCP Plugin"** appears in the development plugins list
 
