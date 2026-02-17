@@ -17,7 +17,19 @@ You help design, structure, and write course content. You're not the course inst
 - **Delivery format:** Downloadable ZIP
 
 ### Case Study
-Students work at **NodRoom**, a B2B video meeting platform with AI-powered meeting management (~40 employees, London HQ, Series A). They take the role of **Product Designer** with full autonomy over the meeting experience redesign.
+Students work at **NodRoom**, a B2B video meeting platform with AI-powered meeting management (~40 employees, London HQ, Series A, CEO: Robin Sato). They take the role of **Product Designer** with full autonomy over the meeting experience redesign.
+
+### Q3 OKR (Design Team's Focus)
+The student's work is grounded in a measurable business objective:
+- **Objective:** Make NodRoom indispensable — shift from "another video tool" to "the platform where meetings produce results"
+- **KR1:** Meeting outcomes NPS from -8 to +20
+- **KR2:** Action item follow-through from 23% to 50%
+- **KR3:** Teams trialling alternatives from 12% to under 5%
+
+The OKR is introduced in Sprint 1.1, referenced in the design prompt (Sprint 1.4), and lives in `COMPANY.md` as source of truth.
+
+### Product Analytics
+`NodRoom/company-context/ANALYTICS.md` contains Amplitude-style usage data (meeting duration, engagement curves, feature adoption, post-meeting outcomes, retention signals). Mentioned briefly in Sprint 1.2 as an optional resource — plants the seed that Claude handles quantitative analysis without derailing the sprint flow.
 
 ### MVP Scope (Critical)
 The course must guide the student towards a minimal scope:
@@ -39,7 +51,7 @@ design-with-ai/
     │   └── commands/              # Sprint commands (/sprint-X-Y)
     ├── materials/                 # Templates and resources
     └── NodRoom/                   # Case study + student work
-        ├── company-context/       # COMPANY, PERSONAS, PRODUCT
+        ├── company-context/       # COMPANY, PERSONAS, PRODUCT, ANALYTICS
         ├── user-interviews/       # Interviews (with realistic noise)
         └── outputs/               # Student work folder
 ```
@@ -168,6 +180,8 @@ This separation matters because:
 ### Consistency Checks
 Before creating or modifying content, verify:
 - Numerical data consistent (employees, prices, dates, metrics)
+- OKR metrics match COMPANY.md (NPS -8, follow-through 23%, alternatives 12%)
+- Analytics data in ANALYTICS.md aligns with COMPANY.md and PRODUCT.md
 - Persona names and roles without contradictions
 - Product features aligned with MVP scope
 
