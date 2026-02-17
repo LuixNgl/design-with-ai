@@ -157,7 +157,7 @@ You don't have to do the whole course in one sitting. You can stop and pick it u
 **If you close Cursor** and want to continue another day:
 1. Open Cursor
 2. Open this project folder (File → Open Folder)
-3. Open the terminal (`Cmd + J` (Mac) or `Ctrl + J` (Windows))
+3. Open the terminal: **View** → **Terminal**
 4. Type `claude --continue` and press Enter — picks up right where you left off, no menu
 
 **If you leave Cursor open** but want to stop:
@@ -232,7 +232,7 @@ Great. You've got the context:
 - You know the NodRoom project
 - You understand the MVP-first philosophy
 
-In **Sprint 1.2** we'll start doing real work: analysing user interviews and figuring out what to design.
+In **Sprint 1.2** we'll start doing real work: analysing user research and figuring out what to design.
 
 STOP: Type `/sprint-1-2` when you're ready to continue.
 

@@ -139,7 +139,7 @@ Generate HTML + CSS code representing the UI design for the screens listed in th
 *   Avoid the "wireframe" or "generic corporate template" look. The design should have personality.
 
 **EXPECTED OUTPUT:**
-Generate 4 design options with different styles, all meeting the technical requirements. Each option should have:
+Generate 3 design options with different styles, all meeting the technical requirements. Each option should have:
 1. Complete, functional HTML file
 2. Descriptive style name (e.g. "Clean Minimal", "Bold & Modern")
 3. Brief description of the design decisions

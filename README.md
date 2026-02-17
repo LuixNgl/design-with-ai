@@ -15,7 +15,7 @@ No coding experience required. You'll learn by building a real product.
 | Sprint | What you'll do | ~Time |
 |--------|---------------|-------|
 | 1.1 | Welcome to NodRoom | 15 min |
-| 1.2 | Interview synthesis | 15 min |
+| 1.2 | Research synthesis | 15 min |
 | 1.3 | Competitive analysis | 15 min |
 | 1.4 | Design prompt | 20 min |
 | 2.1 | Prompt to Figma | 30-40 min |
@@ -39,7 +39,7 @@ Plus a bonus sprint: **Create your own AI agent**.
 
 1. Download or clone this repository
 2. Open the `DesignWithAI` folder in Cursor: **File** → **Open Folder**
-3. Open the terminal: `Cmd + J` (Mac) or `Ctrl + J` (Windows)
+3. Open the terminal: **View** → **Terminal** (or `Ctrl + J` / `Cmd + J` depending on your OS and keyboard layout)
 4. Type `claude` and press Enter to start Claude Code
 5. Type `/sprint-1-1` to begin the course
 

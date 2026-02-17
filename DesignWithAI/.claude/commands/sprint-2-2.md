@@ -188,7 +188,7 @@ A couple of important things before we continue:
 
 **Permissions:** For a smooth experience, when Cursor asks permission for a Figma tool, choose **"2. Always allow"**. That way you won't need to authorise every change.
 
-**Full control:** Everything I do in your Figma file can be undone with `Cmd + Z` (macOS) or `Ctrl + Z` (Windows). Figma saves version history automatically. You've got full control, just like working with another team member.
+**Full control:** Everything I do in your Figma file can be undone — just use **Edit** → **Undo** in Figma (`Ctrl + Z` / `Cmd + Z`). Figma saves version history automatically. You've got full control, just like working with another team member.
 
 **Keep the plugin open:** While using this feature, the plugin needs to stay open in Figma. If it disconnects or the channel changes, let me know, give me the new channel, and we'll reconnect.
 

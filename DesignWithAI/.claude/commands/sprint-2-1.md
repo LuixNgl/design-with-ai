@@ -5,7 +5,7 @@ Sprint 2 starts here — the visual part of the course.
 In Sprint 1 you built the foundations: research, competitive analysis, and a professional design brief. Now we'll turn all that into real design proposals.
 
 The approach: first we explore visual directions in HTML (fast, cheap on tokens), then bring the winner into Figma. In the next sprint we'll use AI to edit the design directly in Figma, so this step gets us there with a solid proposal and decisions already made. By the end of this sub-sprint you could have:
-- **4 design proposals** compared and a direction chosen
+- **3 design proposals** compared and a direction chosen
 - Your proposal **imported into Figma** as an editable file with variables and auto-layout
 
 Before we start: type `/usage` to check how many tokens you've got left in this session. Sprint 2 is the most intensive. Once you've seen the usage data, press `Esc` to come back here.
@@ -16,13 +16,13 @@ USER: Yes / Let's go / Next
 
 ---
 
-## Your 4 design proposals
+## Your 3 design proposals
 
-You've got the briefing at `outputs/design-prompt.md`. We'll use it to generate **4 design proposals in HTML**, each with a different visual style so you can compare and refine your direction.
+You've got the briefing at `outputs/design-prompt.md`. We'll use it to generate **3 design proposals in HTML**, each with a different visual style so you can compare and refine your direction.
 
 Why HTML and not straight to Figma? Two main reasons:
 
-1. **Speed and cost:** AI generates 4 proposals in HTML in minutes with low token usage. Doing the same directly in Figma (creating frames, styles, components, auto-layout...) would take much longer and burn more tokens. HTML is a fast, cheap medium for exploring visual directions.
+1. **Speed and cost:** AI generates 3 proposals in HTML in minutes with low token usage. Doing the same directly in Figma (creating frames, styles, components, auto-layout...) would take much longer and burn more tokens. HTML is a fast, cheap medium for exploring visual directions.
 
 2. **Better decisions before Figma:** By the time you reach Figma, you'll have already chosen a visual direction, discarded options, and refined your proposal. You arrive with decisions made, not improvising. Similar to how a developer doesn't write code straight away — they analyse the problem and define the solution first.
 
@@ -31,10 +31,10 @@ We'll then use a plugin called **html.to.design** that converts HTML into editab
 Here's the prompt:
 
 ```
-Read outputs/design-prompt.md and generate 4 design proposals in HTML for the NodRoom active meeting view. Each proposal should have a different visual style, meet all technical requirements from the prompt, and be saved in NodRoom/outputs/html-proposals/ as option-1.html, option-2.html, option-3.html, and option-4.html
+Read outputs/design-prompt.md and generate 3 design proposals in HTML for the NodRoom active meeting view. Each proposal should have a different visual style, meet all technical requirements from the prompt, and be saved in NodRoom/outputs/html-proposals/ as option-1.html, option-2.html, and option-3.html
 ```
 
-**Heads up:** This might take a few minutes — the AI is generating 4 complete proposals with different styles. Cursor will ask permission to create each file. Select **"Allow"** when prompted (or **"Allow All"** to speed things up).
+**Heads up:** This might take a few minutes — the AI is generating 3 complete proposals with different styles. Cursor will ask permission to create each file. Select **"Allow"** when prompted (or **"Allow All"** to speed things up).
 
 STOP: Enter the prompt or tell me to run it.
 
@@ -42,18 +42,18 @@ USER: [prompt or "run it"]
 
 ---
 
-ACTION: Read `NodRoom/outputs/design-prompt.md` and generate 4 HTML files in `NodRoom/outputs/html-proposals/`:
+ACTION: Read `NodRoom/outputs/design-prompt.md` and generate 3 HTML files in `NodRoom/outputs/html-proposals/`:
 - Each file is a complete proposal of the NodRoom active meeting view
 - Each with a clearly distinct visual style (based on the brief's art direction but with different visual personalities)
 - All meet the technical requirements: pixel perfect, base-8, light+dark mode, WCAG 2.1 AA, tokenised CSS variables, semantic HTML
 - Generate only for the device indicated in the student's prompt (mobile or desktop), not both
 - Files must be complete HTML with embedded CSS, functional when opened in a browser
-- Names: option-1.html, option-2.html, option-3.html, option-4.html
+- Names: option-1.html, option-2.html, option-3.html
 - Warn the student before creating each file so they can approve the permission in Cursor
 
-[After creating the 4 files]
+[After creating the 3 files]
 
-Done. You've got 4 proposals. I can open them all in browser tabs so you can compare.
+Done. You've got 3 proposals. I can open them all in browser tabs so you can compare.
 
 STOP: Open them?
 
@@ -61,15 +61,15 @@ USER: Yes / Go ahead / Next
 
 ---
 
-ACTION: Open the 4 HTML files in the browser using bash open
+ACTION: Open the 3 HTML files in the browser using bash open
 
 ---
 
 ## Review and choose
 
-Take a moment to look at the 4 options. Pay attention to the layout, colours, typography, and how the meeting experience is presented. If your browser supports dark mode, you can compare that too.
+Take a moment to look at the 3 options. Pay attention to the layout, colours, typography, and how the meeting experience is presented. If your browser supports dark mode, you can compare that too.
 
-Each proposal is a different interpretation of your brief. All four meet the same technical requirements — the difference is in the visual personality.
+Each proposal is a different interpretation of your brief. All three meet the same technical requirements — the difference is in the visual personality.
 
 Which one shall we go with? You can:
 - **Pick one** and move on (we'll refine in Figma)
@@ -403,7 +403,7 @@ You've completed the first sub-sprint of the design phase.
 
 | File | Content |
 |------|---------|
-| `outputs/html-proposals/` | 4 proposals + final-proposal.html |
+| `outputs/html-proposals/` | 3 proposals + final-proposal.html |
 | Figma file **NodRoom** | Imported, editable design with variables |
 
 **What you've learned:**
@@ -434,7 +434,7 @@ USER: /sprint-2-2
 
 ### About HTML generation
 - Always read `outputs/design-prompt.md` to generate proposals — don't invent a generic brief
-- The 4 options must be **visually distinct**, not subtle variations of the same design
+- The 3 options must be **visually distinct**, not subtle variations of the same design
 - Generate only for the device indicated in the student's prompt (mobile or desktop) — not both
 - Strictly meet all technical requirements: base-8, CSS variables, accessibility, light+dark mode with `prefers-color-scheme` and class support on `<html>` to override the media query
 - Files must be complete, functional HTML that looks good when opened in a browser
@@ -485,7 +485,7 @@ USER: /sprint-2-2
 
 ## Success Criteria
 
-- [ ] 4 distinct HTML proposals generated in outputs/html-proposals/
+- [ ] 3 distinct HTML proposals generated in outputs/html-proposals/
 - [ ] Student reviewed proposals (browser or Cursor)
 - [ ] Student chose a direction and confirmed final-proposal.html exists
 - [ ] Student understands HTML for fast validation and Figma for precise design

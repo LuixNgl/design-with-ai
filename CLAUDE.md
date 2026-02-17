@@ -221,7 +221,7 @@ Duration guide for planning (times are approximate):
 | Sprint | Title | Duration |
 |--------|-------|----------|
 | 1.1 | Welcome to NodRoom | ~15 min |
-| 1.2 | Interview Synthesis | ~15 min |
+| 1.2 | Research Synthesis | ~15 min |
 | 1.3 | Competitive Analysis | ~15 min |
 | 1.4 | Design Prompt | ~20 min |
 | **Sprint 1 Total** | | **~65 min** |

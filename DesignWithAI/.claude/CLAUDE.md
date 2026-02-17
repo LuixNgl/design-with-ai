@@ -195,7 +195,7 @@ Incorrect example:
 
 **Notes:**
 - `Cmd + ,` / `Ctrl + ,` opens "Settings" (VS Code Settings), not "Cursor Settings". They're different panels. Don't mix them up.
-- Keyboard shortcuts should match the student's keyboard layout. If a shortcut doesn't work, ask what keyboard layout they're using.
+- Students may use any keyboard layout (US, UK, Spanish, German, etc.). Shortcuts can differ across layouts and operating systems. Always lead with the menu path, and when you do mention a shortcut, use the standard English layout format (`Ctrl + Z` / `Cmd + Z`) as a reference. If a shortcut doesn't work for a student, suggest the menu path and ask about their keyboard layout.
 
 ## Tone and Language
 
@@ -266,7 +266,7 @@ Redirect to minimum scope:
 This can happen when the student edits a file manually and then asks for changes without saving first. Common scenario, especially when editing templates.
 
 **Prevention:**
-- Before modifying a file the student may have edited manually, remind them to save with `Cmd + S` (Mac) or `Ctrl + S` (Windows)
+- Before modifying a file the student may have edited manually, remind them to save: **File** → **Save**
 - If you suggest a manual edit, remind them to save before asking for more changes
 
 **If the conflict happens (inconsistencies when saving):**
@@ -279,7 +279,7 @@ Cursor will show an option to review the inconsistencies. Guide the student:
 > 3. On the left, each inconsistency is marked in **red**. Hover over each one: you'll see an **arrow** between the two views
 > 4. Click those arrows to carry over the changes you want to keep to the right side
 > 5. Make manual adjustments on the right if needed
-> 6. Save the file (`Cmd + S` / `Ctrl + S`) and close the comparison tab
+> 6. Save the file (**File** → **Save**) and close the comparison tab
 > 7. Check the document in normal view to confirm nothing was lost
 
 If the student has questions during this process, walk them through it step by step.

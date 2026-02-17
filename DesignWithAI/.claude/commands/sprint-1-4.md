@@ -54,9 +54,9 @@ I'd suggest changing it to an open field. That way the template is reusable acro
 
 Two options:
 1. **Ask me to change it:** "Change the Inter typography to an open field"
-2. **Do it yourself:** Edit the file, save with `Cmd + S` (Mac) or `Ctrl + S` (Windows), and come back here
+2. **Do it yourself:** Edit the file, save it (**File** → **Save**), and come back here
 
-**Important:** If you edit the file manually, remember to save (`Cmd + S` / `Ctrl + S`) **before** asking me for any changes. Otherwise Cursor might detect inconsistencies between your version and mine.
+**Important:** If you edit the file manually, remember to save (**File** → **Save**) **before** asking me for any changes. Otherwise Cursor might detect inconsistencies between your version and mine.
 
 STOP: Change the typography to an open field?
 
@@ -66,7 +66,7 @@ USER: Yes / No / [Any response]
 
 ## [If they want to modify the typography]
 
-ACTION: Before modifying, remind the student to save any manual changes to the template (`Cmd + S` / `Ctrl + S`). Then modify the template to change the hardcoded Inter typography to a placeholder indicating "Typography chosen by the user: system or Google Fonts (compatible with html.to.design)"
+ACTION: Before modifying, remind the student to save any manual changes to the template (**File** → **Save**). Then modify the template to change the hardcoded Inter typography to a placeholder indicating "Typography chosen by the user: system or Google Fonts (compatible with html.to.design)"
 
 Done. The typography will now be defined by your choice in the following questions.
 
@@ -272,7 +272,7 @@ USER: Yes / Let's go / Next
 In Sprint 2 we'll use this prompt to generate real visual proposals.
 
 Here's how it'll work:
-1. We'll generate **4 HTML options** with different visual styles
+1. We'll generate **3 HTML options** with different visual styles
 2. Each option will be a different interpretation of the brief
 3. You can choose one, mix elements from several, or iterate
 4. The HTML will meet specific technical requirements:
@@ -341,6 +341,6 @@ USER: /sprint-2-1
 - [ ] Student had opportunity to review/modify the template
 - [ ] Student chose design preferences (view, device, style, typography, colours, references)
 - [ ] `outputs/design-prompt.md` created with the complete brief
-- [ ] Student understands the next steps (4 HTMLs → html.to.design → Figma)
+- [ ] Student understands the next steps (3 HTMLs → html.to.design → Figma)
 - [ ] Student knows the plugin imports auto-layout and variables
 - [ ] Student knows how to resume the course if they close Cursor

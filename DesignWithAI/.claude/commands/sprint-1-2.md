@@ -1,4 +1,4 @@
-# Sprint 1.2: Interview synthesis
+# Sprint 1.2: Research synthesis
 
 Right, let's get into the actual work.
 
@@ -120,9 +120,9 @@ Right now you see it as plain text, but you can view it rendered:
 2. **Right-click** on the file tab (at the top) and select **"Open Preview"**
 3. A preview will open with the formatting applied — much easier to read
 
-You can also use the shortcut `Cmd + Shift + V` (Mac) or `Ctrl + Shift + V` (Windows) to open the preview directly.
+You can also use the shortcut `Ctrl + Shift + V` (Mac: `Cmd + Shift + V`) to open the preview directly.
 
-When you've finished reviewing it, come back down to the terminal (if you closed it, use `Cmd + J` / `Ctrl + J`) to continue.
+When you've finished reviewing it, come back down to the terminal (if you closed it: **View** → **Terminal**) to continue.
 
 STOP: Can you open the file preview?
 
@@ -159,6 +159,8 @@ USER: All clear / Let's continue / No
 ---
 
 ## Sprint 1.2 wrap-up
+
+**Note on keyboard shortcuts:** Throughout this course, shortcuts are shown for reference. If a shortcut doesn't work on your keyboard layout, use the menu path instead — it always works regardless of language or OS.
 
 A tip before we close: if during the course you see something you want to remember (a command, a concept, an idea), you can tell me "save this to my notes" and I'll keep it in `outputs/notes.md`. That way you don't have to leave here to take notes.
 
