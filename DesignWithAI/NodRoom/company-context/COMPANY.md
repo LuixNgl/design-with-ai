@@ -11,7 +11,7 @@
 *   **Founded:** 2024
 *   **Stage:** Series A funded, launched 8 months ago, growing in tech companies
 *   **Culture:** Remote-first, async-friendly, opinionated about how teams should work
-*   **CEO:** Alex Whitmore (ex-Google Meet PM)
+*   **CEO:** Robin Sato
 
 ### Current Situation
 NodRoom launched with solid video/audio quality and gained decent adoption among tech companies. But the data tells a different story about meeting outcomes.
@@ -30,7 +30,7 @@ NodRoom started as a clean, reliable video meeting tool. Now it needs to evolve 
 
 ### Your Role
 *   **Role:** Product Designer (full autonomy on the meeting experience redesign)
-*   **Report to:** Alex Whitmore (CEO)
+*   **Report to:** Robin Sato (CEO)
 *   **Responsibility:** You own the design of the new meeting experience — from research synthesis through to Figma-ready designs. You're the first dedicated designer; until now, the engineering team handled UI decisions.
 
 ### Key Metrics (The Problem)
@@ -44,6 +44,18 @@ NodRoom started as a clean, reliable video meeting tool. Now it needs to evolve 
 | NPS for video quality | 52 | Maintain |
 | NPS for "meeting outcomes" | -8 | > 30 |
 | Teams trying alternatives in last quarter | 12% | < 5% |
+
+### Q3 OKR (Your Design Team's Focus)
+
+**Company Objective:** Make NodRoom indispensable — shift from "another video tool" to "the platform where meetings produce results."
+
+| Key Result | Current | Target |
+|-----------|---------|--------|
+| KR1: Meeting outcomes NPS | -8 | +20 |
+| KR2: Action item follow-through | 23% | 50% |
+| KR3: Teams trialling alternatives | 12% | < 5% |
+
+Your redesign directly impacts KR1 and KR2. KR3 follows — if meetings produce results, teams stop looking elsewhere.
 
 ### Business Objectives
 1.  **Retention:** Reduce churn by solving the "meeting outcomes" gap — make NodRoom irreplaceable.

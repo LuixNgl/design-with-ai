@@ -150,6 +150,8 @@ Let's review what we found.
 
 These conflicts aren't problems — they're valuable design input. In the next sprint we'll look at what the competition does, and that'll help us decide which path to take.
 
+By the way, NodRoom also has product analytics data in `NodRoom/company-context/ANALYTICS.md` — Amplitude exports with usage metrics, engagement curves, feature adoption, that kind of thing. Claude can analyse raw data like this to find patterns and draw conclusions. If you want to try it, ask me after the course.
+
 STOP: Any questions about the findings? You can ask me anything about the interviews, like "what's Marcus's main frustration?" or "what do Sarah and Priya agree on?"
 
 USER: All clear / Let's continue / No

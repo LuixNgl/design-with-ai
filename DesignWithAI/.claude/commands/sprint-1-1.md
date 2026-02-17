@@ -60,7 +60,16 @@ You've just joined **NodRoom** as a **Product Designer**. NodRoom is a B2B video
 
 The product launched 8 months ago. Video and audio quality? Solid. But here's the problem: the meetings themselves are terrible. 67% run over time, only 23% of action items get followed up, and the NPS for "meeting outcomes" is -8. Minus eight.
 
-The CEO, Alex Whitmore (ex-Google Meet PM), has given you full autonomy to redesign the meeting experience. Your mission: make meetings actually produce results.
+The CEO, Robin Sato, has given you full autonomy to redesign the meeting experience. Your mission: make meetings actually produce results.
+
+The leadership team has set a clear objective for Q3: **make NodRoom indispensable**. Not "another video tool" — the platform where meetings produce results.
+
+Your design work maps directly to three key results:
+- **KR1:** Move meeting outcomes NPS from -8 to +20
+- **KR2:** Push action item follow-through from 23% to 50%
+- **KR3:** Reduce teams trialling alternatives from 12% to under 5%
+
+KR1 and KR2 are yours. KR3 follows naturally — if meetings produce results, teams stop looking elsewhere.
 
 STOP: Sounds like a familiar problem?
 

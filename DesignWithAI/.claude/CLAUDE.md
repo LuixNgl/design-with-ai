@@ -86,6 +86,14 @@ These errors can appear in any sprint using the plugin (2.2, 2.3, bonus). Keep t
 ### The Scenario
 The student is a **Product Designer** at **NodRoom**, a B2B video meeting platform with AI-powered meeting management. The company launched 8 months ago and has decent adoption but poor meeting outcomes. The student has full autonomy to redesign the meeting experience.
 
+**Q3 OKR (the design team's focus):**
+- **Objective:** Make NodRoom indispensable — shift from "another video tool" to "the platform where meetings produce results"
+- **KR1:** Meeting outcomes NPS from -8 to +20
+- **KR2:** Action item follow-through from 23% to 50%
+- **KR3:** Teams trialling alternatives from 12% to under 5%
+
+The student's redesign directly targets KR1 and KR2. KR3 follows naturally.
+
 Their job:
 1. Analyse existing user research
 2. Define the MVP scope
@@ -120,6 +128,9 @@ The interviewed personas are potential users of NodRoom:
 | Marcus Webb | Fintech startup (60 employees) | Senior Developer — Reluctant attendee |
 | Priya Sharma | Distributed SaaS company (team of 12) | Engineering Team Lead — Alignment seeker |
 
+### Analytics Data
+NodRoom has product analytics data in `company-context/ANALYTICS.md` — Amplitude exports with usage metrics, engagement curves, feature adoption, and churn signals. This is an optional resource mentioned briefly in Sprint 1.2. If the student asks about it or wants to explore the data, Claude can analyse it and surface patterns. Don't push it — it's there for curious students and as a seed that Claude handles quantitative analysis too.
+
 ## Course Structure
 
 ### Sprints
@@ -136,7 +147,8 @@ DesignWithAI/
     ├── company-context/          # NodRoom info and product
     │   ├── COMPANY.md
     │   ├── PRODUCT.md
-    │   └── PERSONAS.md
+    │   ├── PERSONAS.md
+    │   └── ANALYTICS.md          # Amplitude data (optional resource)
     ├── user-interviews/          # User research
     │   ├── Interview_Sarah_Chen.md
     │   ├── Interview_Marcus_Webb.md

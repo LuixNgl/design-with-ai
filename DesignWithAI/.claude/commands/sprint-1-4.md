@@ -176,6 +176,7 @@ USER: Generate the design prompt using the template materials/Template_Design_Pr
 
 ACTION: Generate the design prompt using the template `materials/Template_Design_Prompt.md`, incorporating:
 - Product context (from company-context/PRODUCT.md)
+- Business objective: Q3 OKR from COMPANY.md — the design should be grounded in measurable outcomes (NPS from -8 to +20, action item follow-through from 23% to 50%)
 - User insights (from outputs/interview-synthesis.md)
 - Competitive positioning (from outputs/competitive-analysis.md)
 - User's chosen preferences
