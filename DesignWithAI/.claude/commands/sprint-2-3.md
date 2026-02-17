@@ -131,7 +131,7 @@ ACTION: Try using any MCP tool (e.g. get_document_info) to check if the Figma co
 
 We need to reconnect to Figma. I'll handle the technical bit — you just need to do a couple of things in Figma.
 
-ACTION: Detect the plugin path by checking existing MCP config with `claude mcp list` or reading the MCP config file. Start the socket server in background using Bash with run_in_background: true. Run: `cd [PLUGIN_PATH] && bun socket`. If `bun` isn't recognised, detect absolute path with `which bun` (macOS) or `where bun` (Windows) and use that (e.g. `~/.bun/bin/bun socket`). Verify it starts correctly. If port 3055 is busy, kill the existing process and retry.
+ACTION: Detect the plugin path by checking existing MCP config with `claude mcp list` or reading the MCP config file. Start the socket server in background using Bash with run_in_background: true. Run: `cd [PLUGIN_PATH] && bun run socket`. If `bun` isn't recognised, try `npx claude-talk-to-figma-mcp [PLUGIN_PATH]`. Verify it starts correctly with `curl -s http://localhost:3055/status`. If port 3055 is busy, kill the existing process and retry.
 
 I've started the connection server.
 
@@ -143,7 +143,7 @@ Now I need you to do three things:
 
 **3.** Paste me the **channel code** from the plugin.
 
-[If plugin shows "Disconnected from server" on Connect → socket server may not have started properly. Check background process. Retry with full bun path (detected with `which bun`). If still failing, as last resort ask student: "Type `/exit`, then run the server command, then `claude --continue`" and confirm terminal restart.]
+[If plugin shows "Disconnected from server" on Connect → socket server may not have started properly. Verify with `curl -s http://localhost:3055/status`. Retry with `npx claude-talk-to-figma-mcp [PLUGIN_PATH]` in background. If still failing, as last resort ask student: "Type `/exit`, then run the server command, then `claude --continue`" and confirm terminal restart.]
 
 STOP: Paste me the channel code.
 

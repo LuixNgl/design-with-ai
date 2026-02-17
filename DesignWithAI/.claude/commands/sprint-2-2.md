@@ -18,66 +18,18 @@ USER: Yes / Let's go / Next
 
 ## Installation
 
-We'll set everything up step by step. The plugin installation is a bit technical, but I'll guide you and explain what we're doing at each step.
+We'll set everything up step by step. The installation is four steps, but I'll handle the technical bit. You'll just need to import the plugin in Figma and run one command.
 You'll need to grant permissions quite a few times during setup. I'd suggest using option 2 `always allow` to speed things up.
 
-To start:
+STOP: Shall we start the installation?
 
-ACTION: Use AskUserQuestion:
-
-Question: What operating system are you on?
-- macOS
-- Windows
-
-[Save the response to adapt all commands in the sprint: paths, installers, keyboard shortcuts]
+USER: Yes / Let's go / Next
 
 ---
 
-### Step 1: Verify Bun
+### Step 1: Download the plugin and start the server
 
-I'll check if you've got **Bun** installed — it's a tool that lets us run the plugin connecting Claude to Figma.
-
-ACTION: Check if Bun is already installed by running `bun --version` in bash.
-
-[If Bun is already installed]
-
-You've got Bun installed (version X.X.X). One less step.
-
-STOP: Shall we continue?
-
-USER: Yes / Next / Let's go
-
-[If Bun is NOT installed]
-
-You don't have it yet, but I'll sort it out.
-
-ACTION: Install Bun directly from this terminal:
-- macOS: run `curl -fsSL https://bun.sh/install | bash`
-- Windows: run `powershell -c "irm bun.sh/install.ps1 | iex"`
-
-ACTION: After installation, reload the shell and verify with `bun --version`. Follow the "Reloading the Terminal" protocol from the instructor agent (exec $SHELL → full path → /exit + claude --continue as last resort).
-
-[If installation succeeded]
-
-Done, Bun installed (version X.X.X).
-
-STOP: Shall we continue?
-
-USER: Yes / Next / Let's go
-
-[If installation fails]
-
-ACTION: Diagnose:
-- Follow the "Reloading the Terminal" protocol from the instructor agent
-- Windows: might need PowerShell as administrator (search "PowerShell" in Start → right-click → Run as administrator), run `irm bun.sh/install.ps1 | iex`
-- Both: verify internet connection
-- Alternative: install via npm if available → `npm install -g bun`
-
----
-
-### Step 2: Download the plugin
-
-We're going to download your own Figma plugin. Simpler than it sounds — a few commands and you'll have it.
+I'll download and set up the plugin for you. I just need to know where to save it.
 
 ACTION: Use AskUserQuestion:
 
@@ -92,71 +44,39 @@ Question: Where do you want to save the plugin?
 - If the path is inside **iCloud Drive** (macOS: `~/Library/Mobile Documents/com~apple~CloudDocs/...`), warn: "That folder is synced with iCloud. macOS can delete local files to save space, which would break the plugin. Better to save it in your home folder (`~/`)."
 - The home folder (`~/`) avoids both problems and is the most reliable option.]
 
-Here's the command to download it:
+I'm downloading and setting up the plugin. Might take a few seconds — you don't need to do anything.
 
-```
-git clone https://github.com/arinspunk/claude-talk-to-figma-mcp.git [CHOSEN_PATH]
-```
+ACTION: Run the following command in Bash with `run_in_background: true`:
+`npx claude-talk-to-figma-mcp [CHOSEN_PATH]`
 
-You can copy and run it yourself in the terminal, or tell me "run it" and I'll do it.
+[If npx asks for install confirmation, it may need to run without `run_in_background` the first time to accept the prompt, then restart in background.]
 
-STOP: You run it or shall I?
+ACTION: Check periodically if the server is ready by running:
+`curl -s http://localhost:3055/status`
+Repeat every 5-10 seconds until it responds. When the server responds, inform the student.
 
-USER: Run it / I'll do it / [Problem]
+[If the server starts successfully]
 
-ACTION: If the student asks you to run it, execute `git clone` in bash. If they prefer to do it themselves, wait for confirmation.
+Done. The plugin is downloaded and the Figma connection server is running.
 
-STOP: Downloaded successfully?
+STOP: Shall we continue?
 
-USER: Yes / Done / Downloaded / [Problem]
+USER: Yes / Next / Let's go
 
-## [If git clone has problems]
+## [If there are problems with npx or the server]
 
 ACTION: Diagnose:
-- "git: command not found" → Git not installed. macOS: `xcode-select --install`. Windows: download from git-scm.com
+- "npx: command not found" → Node.js isn't installed. Tell the student to download and install it from [nodejs.org](https://nodejs.org/) (LTS version). After installing, they may need to reload the terminal (follow the "Reloading the Terminal" protocol from the instructor agent)
 - Connection error → check internet
 - Permission denied → check path, doesn't need sudo/admin
 - Folder already exists → ask if they want to delete and re-clone, or use existing
+- Server doesn't respond → Verify with `curl -s http://localhost:3055/status`
+- Port in use → macOS: `lsof -i :3055`. Windows: `netstat -aon | findstr :3055`. Kill the process on that port
+- Timeout or process stopped → Retry the npx command. If it persists, try manually: `cd [CHOSEN_PATH] && npm install && npm run build && npm run socket`
 
 ---
 
-### Step 3: Install and build
-
-Now we install the plugin dependencies and prepare it:
-
-[macOS/Linux]
-```
-cd [CHOSEN_PATH] && bun install && bun run build
-```
-
-[Windows]
-```
-cd [CHOSEN_PATH] && bun install && bun run build:win
-```
-
-Same as before: you can run it yourself or tell me to do it.
-
-STOP: You run it or shall I?
-
-USER: Run it / Do it / I'll do it / [Problem]
-
-ACTION: If student asks, execute in bash. If they prefer, wait. May take a few seconds.
-
-STOP: Finished without errors?
-
-USER: Yes / Done / [Problem]
-
-## [If bun install or build has problems]
-
-ACTION: Diagnose:
-- "bun: command not found" → Terminal doesn't recognise Bun. Run `exec $SHELL` (macOS) or restart terminal (Windows)
-- Permission errors → Don't use sudo, check folder permissions
-- Dependency errors → Clean cache: `rm -rf node_modules && bun install`
-- Build error → Check Bun version (`bun --version`), update if very old
-
----
-
-### Step 4: Import the plugin in Figma
+### Step 2: Import the plugin in Figma
 
 Now the Figma part. This plugin isn't in the Figma store — that's why we downloaded it. Importing is straightforward:
 
@@ -177,32 +97,20 @@ USER: Yes / I see it / [Problem]
 ACTION: Diagnose:
 - Can't find "Import plugin from manifest..." → Verify it's Figma Desktop (not web). In the desktop app: Plugins → Development → Import plugin from manifest...
 - Can't find manifest.json → Correct path is `[PATH]/src/claude_mcp_plugin/manifest.json`. Help navigate
-- Error on import → Verify the build completed without errors (Step 3)
+- Error on import → Verify the download from Step 1 completed without errors
 - Uses Figma in the browser → Needs the desktop app for development plugins. Download from figma.com/downloads
 
 ---
 
-### Step 5: Configure MCP in Claude Code
+### Step 3: Configure MCP in Claude Code
 
 Same as we configured html.to.design in the previous sprint, now we add this MCP server.
 
-ACTION: Before generating the command, detect Bun's absolute path by running `which bun` (macOS/Linux) or `where bun` (Windows) in bash. Save this path (e.g. `/Users/user/.bun/bin/bun`) for the MCP command. Don't use just `bun`: the MCP process doesn't always have the same PATH as the user's terminal.
+Here's the command:
 
-ACTION: Generate the `claude mcp add` command with Bun's absolute path and the path to the compiled server. Format:
-
-[macOS/Linux]
+```bash
+claude mcp add ClaudeTalkToFigma -- npx -p claude-talk-to-figma-mcp@latest claude-talk-to-figma-mcp-server
 ```
-claude mcp add --transport stdio ClaudeTalkToFigma -- [BUN_ABSOLUTE_PATH] --cwd [PLUGIN_ABSOLUTE_PATH] run dist/talk_to_figma_mcp/server.js
-```
-
-[Windows]
-```
-claude mcp add --transport stdio ClaudeTalkToFigma -- [BUN_ABSOLUTE_PATH] --cwd [PLUGIN_ABSOLUTE_PATH] run dist/talk_to_figma_mcp/server.js
-```
-
-**Important:** We use `dist/` (compiled code) instead of `src/` (TypeScript source). More stable because it doesn't depend on TypeScript resolving at runtime.
-
-Show the exact command to the student with both paths already resolved.
 
 ---
 
@@ -211,7 +119,8 @@ To run this command, same process as with html.to.design:
 1. Type `/exit` to close this session
 2. In the terminal, run:
 
-ACTION: Repeat here the exact command with the resolved absolute path, as generated above. Don't use [ABSOLUTE_PATH] — show the final command ready to copy and paste.
+ACTION: Repeat the exact command here ready to copy and paste:
+`claude mcp add ClaudeTalkToFigma -- npx -p claude-talk-to-figma-mcp@latest claude-talk-to-figma-mcp-server`
 
 3. Type `claude --continue` to pick up the conversation where we left off
 
@@ -224,32 +133,8 @@ USER: Yes / Done / Ready / [Problem]
 ## [If MCP command has problems]
 
 ACTION: Diagnose:
-- Error running → Check path is correct and quotes are right
 - Doesn't recognise `claude` → Verify Claude Code is installed
 - Wants to verify → Run `claude mcp list` to see configured servers
-- MCP appears but won't connect → Check Bun is accessible, plugin path is correct
-
----
-
-### Step 6: Start the server and verify
-
-Before we verify everything's working, I need to start the server that connects Claude to Figma.
-
-ACTION: Start the socket server in background using Bash with run_in_background: true.
-Run: `cd [CHOSEN_PATH] && bun socket`
-If `bun` isn't found, use the absolute path detected in Step 5 (e.g. `~/.bun/bin/bun socket`).
-Verify with: `curl -s http://localhost:3055/status` (or similar health check endpoint)
-
-If the server starts successfully:
-
-I've started the Figma connection server. It's running.
-
-[If the server won't start]
-
-ACTION: Diagnose:
-- Port in use → macOS: `lsof -i :3055`. Windows: `netstat -aon | findstr :3055`. Kill the process on that port
-- Bun not found → Use full path: `~/.bun/bin/bun socket`
-- Dependency errors → Go back to Step 3 and reinstall
 
 ---
 
@@ -266,13 +151,12 @@ USER: Yes / I see it / [Problem]
 ## [If MCP doesn't appear or isn't green]
 
 ACTION: Diagnose:
-- Not in the list → `claude mcp add` wasn't executed. Repeat Step 5
-- Appears but red → Verify Bun's absolute path is correct (run `which bun`), plugin path is correct, run `claude mcp list` for details
-- Connection error → Verify path to compiled server.js, run `[BUN_PATH] --cwd [PLUGIN_PATH] run dist/talk_to_figma_mcp/server.js` in terminal to see errors
+- Not in the list → `claude mcp add` wasn't executed. Repeat Step 3
+- Appears but red/failed → The socket server from Step 1 might not be running. Verify with `curl -s http://localhost:3055/status`. If it doesn't respond, restart: run `npx claude-talk-to-figma-mcp [CHOSEN_PATH]` in Bash with `run_in_background: true` and wait for it to respond
 
 ---
 
-### Step 7: Connect to Figma
+### Step 4: Connect to Figma
 
 Now open your **NodRoom** file in Figma (the one you created in Sprint 2.1).
 
@@ -288,7 +172,7 @@ USER: [channel ID]
 
 ---
 
-### Step 8: Establish connection
+### Step 5: Establish connection
 
 ACTION: Use the `join_channel` tool from ClaudeTalkToFigma MCP with the channel ID the student provided. Confirm successful connection.
 
@@ -313,7 +197,7 @@ USER: Yes / Next / Let's go
 ACTION: Diagnose:
 - Wrong channel ID → Ask to copy the code from the plugin again
 - Plugin not connected → Verify plugin is open, they clicked "Connect" if needed, and socket server is running
-- Timeout → Verify `bun socket` is still running in background, restart if needed
+- Timeout → Verify that the websocket is still running in background, restart if needed
 - WebSocket error → Check port 3055 is free and accessible. Can ask student to share the full code the plugin highlights in green. Format: Connected to server on port 3055 in channel: skylapju
 
 ---
@@ -357,7 +241,7 @@ ACTION: Diagnose step by step:
 2. Is the channel correct? → If changed, get new channel ID and reconnect with join_channel
 3. Did the tool return an error? → Read the error and adapt: could be wrong node, invalid value, etc.
 4. Try a simpler change (e.g. change a text) to confirm connection works
-5. If nothing works → Restart: close plugin in Figma, stop bun socket, restart it, reconnect
+5. If nothing works → Restart: close plugin in Figma, stop the server, restart it (see Notes for Claude), reconnect
 
 ## [If they ask for something beyond capabilities]
 
@@ -403,7 +287,7 @@ Now that you're set up, I want to make sure you can use this on your own wheneve
 
 Every time you want to use Claude with Figma, you need three things:
 
-1. **Socket server running** → Open a terminal → `cd [CHOSEN_PATH]` → `bun socket`
+1. **Socket server running** → Open a terminal → run `npx claude-talk-to-figma-mcp [CHOSEN_PATH]` (or from the plugin folder: `cd [CHOSEN_PATH] && bun run socket`)
 2. **Plugin open in Figma** → Plugins → Development → Claude MCP Plugin → Connect
 3. **Connect Claude to the channel** → Copy the plugin code and tell Claude: `Talk to Figma, channel {your-code}`
 
@@ -421,7 +305,7 @@ USER: Yes / Clear / Got it
 
 If you want to use this outside Cursor, you can do it directly from your system terminal: **Terminal** on macOS or **PowerShell** on Windows:
 
-1. In one tab: `cd [CHOSEN_PATH] && bun socket`
+1. In one tab: `npx claude-talk-to-figma-mcp [CHOSEN_PATH]`
 2. In another tab: type `claude` to open Claude Code
 3. Tell Claude: `Talk to Figma, channel {your-code}`
 
@@ -434,16 +318,14 @@ If you've got the **Claude Desktop** app installed, you can use this from there 
 You need a one-time configuration:
 
 1. Open Claude Desktop → **Settings** → **Developer** → **Edit Config**
-2. Add this configuration (I'll generate it with your path):
-
-ACTION: Generate the MCP config JSON adapted to the student's path. Use Bun's absolute path (same one detected in Step 5) and the compiled server path:
+2. Add this configuration:
 
 ```json
 {
   "mcpServers": {
     "ClaudeTalkToFigma": {
-      "command": "[BUN_ABSOLUTE_PATH]",
-      "args": ["--cwd", "[PLUGIN_ABSOLUTE_PATH]", "run", "dist/talk_to_figma_mcp/server.js"]
+      "command": "npx",
+      "args": ["-p", "claude-talk-to-figma-mcp@latest", "claude-talk-to-figma-mcp-server"]
     }
   }
 }
@@ -516,40 +398,43 @@ USER: /sprint-2-3
 
 ## Notes for Claude (Do not show to the student)
 
-### OS Detection and Command Adaptation
-- Ask OS at the start and save the answer for the whole sprint
-- macOS: paths with `~/`, Bun installed at `~/.bun/bin/bun`, shortcuts with `Cmd`
-- Windows: paths with `C:\Users\...` or `%USERPROFILE%`, Bun may be in different locations, shortcuts with `Ctrl`
-- **Bun absolute path:** Always detect with `which bun` (macOS) or `where bun` (Windows) before generating MCP commands. Don't use just `bun` in MCP configs: the process doesn't inherit user's PATH
-- **MCP server path:** Always use `dist/talk_to_figma_mcp/server.js` (compiled), not `src/` (TypeScript source). Step 3 build generates this folder
-- Always use absolute paths in MCP commands, not relative
+### About the npx Command and Background Server
+- Run `npx claude-talk-to-figma-mcp [PATH]` with Bash `run_in_background: true`
+- This command clones the repo, installs dependencies, builds, and starts the websocket server
+- Verify the server is ready with `curl -s http://localhost:3055/status` — repeat every 5-10 seconds until it responds
+- If npx asks for interactive install confirmation, it may need to run without background first. In that case, run normally, wait for it to complete, and if it blocks the terminal, kill it and restart with `cd [PATH] && bun run socket` in background
+- If the server goes down during the sprint, restart with: `cd [CHOSEN_PATH] && bun run socket` in Bash with `run_in_background: true`
 
-### About the Background Socket Server
-- Run `bun socket` with Bash run_in_background: true from the plugin path
-- Verify with curl to localhost:3055/status (or similar health check)
+### OS Detection
+- The npx command is cross-platform, no OS-specific adaptation needed
+- However, you still need to know the student's OS for:
+  - Keyboard shortcuts: `Cmd` (macOS) vs `Ctrl` (Windows)
+  - Troubleshooting commands: `lsof -i :3055` (macOS) vs `netstat -aon | findstr :3055` (Windows)
+- If you don't know the student's OS from a previous sprint, detect from system context or ask only if needed for troubleshooting
+
+### About Port 3055
 - If port 3055 is in use: macOS `lsof -i :3055`, Windows `netstat -aon | findstr :3055`
 - Server started in background will die when Claude Code session closes — that's normal
-- For future sessions, student must start it manually (explained in section 5 and guide)
+- For future sessions, student must start it manually (explained in "Using it outside the course" and the guide)
 
 ### About Plugin Location
 - Always recommend `~/` (home folder) for plugin location
-- Paths with **spaces** can cause silent failures in the MCP `--cwd` argument
+- Paths with **spaces** can cause silent failures
 - **iCloud Drive** can delete local files to save space, breaking the plugin silently. If student already has it in iCloud and it fails, suggest: right-click folder → "Download Now" in Finder, or move to `~/`
 
 ### About Figma Keyboard Shortcuts
-- Some Figma shortcuts change based on keyboard layout. E.g. "Zoom to Fit" is `Cmd + 1` on English keyboard but `Shift + 1` on Spanish
+- Some Figma shortcuts change based on keyboard layout
 - Follow CLAUDE.md rule: always give menu path as primary, shortcuts only as secondary reference
 - If a shortcut doesn't work, ask about keyboard layout
 
 ### General Troubleshooting
-- If `git clone` fails → check git installed, internet connection
-- If `bun install` fails → check Bun version, clean cache with `rm -rf node_modules`
+- If `npx` not found → Node.js not installed. Install from nodejs.org (LTS version)
 - If plugin import fails → verify Figma Desktop (not web), correct path to manifest.json
 - If MCP doesn't appear after `claude --continue` → verify command ran correctly, try `claude mcp list`
-- If MCP appears but fails → verify absolute Bun path (not just `bun`) and `dist/talk_to_figma_mcp/server.js` (not `src/`)
+- If MCP appears but fails → verify socket server is running (`curl -s http://localhost:3055/status`)
 - If socket server won't start → check port 3055 is free
 - If plugin files don't exist → could be iCloud optimising storage. Right-click in Finder → "Download Now"
-- If Figma plugin won't connect → verify bun socket is running, correct port
+- If Figma plugin won't connect → verify socket server is running, correct port
 - If channel ID doesn't work → reconnect plugin, copy new ID, try join_channel again
 - If an operation times out → simplify the request, retry
 
@@ -557,10 +442,10 @@ USER: /sprint-2-3
 - Don't execute destructive actions without confirmation (even with "Always allow" active)
 - If student wants to keep experimenting, give reasonable space and redirect to closing
 - If they ask for something beyond capabilities → explain the limitation kindly, suggest manual alternative or HTML approach
-- Key available tools: get_document_info, get_selection, set_fill_color, set_text_content, resize, move, clone, create_rectangle, create_text, create_ellipse, create_frame, set_auto_layout, set_corner_radius, set_stroke, set_effect, group_nodes, ungroup_nodes, get_styles, set_font_size, set_font_weight, set_line_height, set_letter_spacing, etc.
+- Key available tools: get_document_info, get_selection, set_fill_color, set_text_content, resize, move, clone, create_rectangle, create_text, create_ellipse, create_frame, set_auto_layout, set_corner_radius, set_stroke, set_effect, group_nodes, ungroup_nodes, get_styles, set_font_size, set_font_weight, set_line_height, set_letter_spacing, set_text_align, etc.
 
 ### About Pacing
-- Installation is the longest part. Keep pace snappy with frequent confirmations
+- Installation is faster with the new version, but still keep pace snappy with frequent confirmations
 - WOW moment is when Claude makes the first change in Figma — don't rush it
 - If student wants to experiment more in the test section, give them space
 - Don't over-extend the capabilities section — the table is enough
@@ -573,7 +458,7 @@ USER: /sprint-2-3
 
 ## Success Criteria
 
-- [ ] Plugin cloned, installed, and built without errors
+- [ ] Plugin downloaded and installed via npx without errors
 - [ ] Plugin imported in Figma Desktop
 - [ ] MCP configured in Claude Code (`/mcp` shows green tick)
 - [ ] Socket server running (verified via status endpoint)

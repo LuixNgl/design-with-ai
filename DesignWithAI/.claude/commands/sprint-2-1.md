@@ -4,9 +4,9 @@ Sprint 2 starts here — the visual part of the course.
 
 In Sprint 1 you built the foundations: research, competitive analysis, and a professional design brief. Now we'll turn all that into real design proposals.
 
-By the end of this sub-sprint you could have:
-- **4 design proposals** in HTML
-- One of them **imported into Figma** as an editable file
+The approach: first we explore visual directions in HTML (fast, cheap on tokens), then bring the winner into Figma. In the next sprint we'll use AI to edit the design directly in Figma, so this step gets us there with a solid proposal and decisions already made. By the end of this sub-sprint you could have:
+- **4 design proposals** compared and a direction chosen
+- Your proposal **imported into Figma** as an editable file with variables and auto-layout
 
 Before we start: type `/usage` to check how many tokens you've got left in this session. Sprint 2 is the most intensive. Once you've seen the usage data, press `Esc` to come back here.
 
@@ -20,7 +20,13 @@ USER: Yes / Let's go / Next
 
 You've got the briefing at `outputs/design-prompt.md`. We'll use it to generate **4 design proposals in HTML**, each with a different visual style so you can compare and refine your direction.
 
-Why HTML? Because we'll use a plugin called **html.to.design** that converts HTML into editable Figma designs. HTML is our bridge between AI and Figma. Plus, we can review options and iterate before going to Figma, making better use of the plugin's freemium.
+Why HTML and not straight to Figma? Two main reasons:
+
+1. **Speed and cost:** AI generates 4 proposals in HTML in minutes with low token usage. Doing the same directly in Figma (creating frames, styles, components, auto-layout...) would take much longer and burn more tokens. HTML is a fast, cheap medium for exploring visual directions.
+
+2. **Better decisions before Figma:** By the time you reach Figma, you'll have already chosen a visual direction, discarded options, and refined your proposal. You arrive with decisions made, not improvising. Similar to how a developer doesn't write code straight away — they analyse the problem and define the solution first.
+
+We'll then use a plugin called **html.to.design** that converts HTML into editable Figma designs. HTML is our bridge between AI and Figma, and it also makes better use of the plugin's freemium.
 
 Here's the prompt:
 
