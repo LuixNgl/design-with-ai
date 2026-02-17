@@ -37,7 +37,7 @@ Question: Where do you want to save the plugin?
 - Your home folder (~/) (Recommended)
 - Inside the project folder
 
-[Based on the response, use that location. If home: `~/claude-talk-to-figma-mcp`. If project: project path + `/claude-talk-to-figma-mcp`]
+[Based on the response, use that location as the npx command argument. If home: `~`. If project: the project path. The npx command will automatically create a `claude-talk-to-figma-mcp/` subfolder inside the chosen path.]
 
 [**Important — verify the chosen path:**
 - If the path contains **spaces** (e.g. `Mobile Documents`, `My Documents`), warn: "That path has spaces, which can cause problems with the plugin. I'd recommend using your home folder (`~/`) to avoid issues."
@@ -72,7 +72,7 @@ ACTION: Diagnose:
 - Folder already exists → ask if they want to delete and re-clone, or use existing
 - Server doesn't respond → Verify with `curl -s http://localhost:3055/status`
 - Port in use → macOS: `lsof -i :3055`. Windows: `netstat -aon | findstr :3055`. Kill the process on that port
-- Timeout or process stopped → Retry the npx command. If it persists, try manually: `cd [CHOSEN_PATH] && npm install && npm run build && npm run socket`
+- Timeout or process stopped → Retry the npx command. If it persists, try manually: `cd [CHOSEN_PATH]/claude-talk-to-figma-mcp && npm install && npm run build && npm run socket`
 
 ---
 
@@ -81,10 +81,11 @@ ACTION: Diagnose:
 Now the Figma part. This plugin isn't in the Figma store — that's why we downloaded it. Importing is straightforward:
 
 1. Open **Figma Desktop** (important: the desktop app, not the web version)
-2. Menu: **Plugins** → **Development** → **Import plugin from manifest...**
-3. Navigate to the folder you downloaded and select:
-   `[CHOSEN_PATH]/src/claude_mcp_plugin/manifest.json`
-4. Confirm **"Claude MCP Plugin"** appears in the development plugins list
+2. Open or create any Figma Design file (the plugins menu only appears with a document open)
+3. Menu: **Plugins** → **Development** → **Import plugin from manifest...**
+4. Navigate to the plugin folder and select:
+   `[CHOSEN_PATH]/claude-talk-to-figma-mcp/src/claude_mcp_plugin/manifest.json`
+5. Confirm **"Claude MCP Plugin"** appears in the development plugins list
 
 **Note:** Figma saves the plugin path. If you move the folder later, you'll need to re-import in Figma from the new location. Easy enough so don't overthink it.
 
@@ -96,7 +97,8 @@ USER: Yes / I see it / [Problem]
 
 ACTION: Diagnose:
 - Can't find "Import plugin from manifest..." → Verify it's Figma Desktop (not web). In the desktop app: Plugins → Development → Import plugin from manifest...
-- Can't find manifest.json → Correct path is `[PATH]/src/claude_mcp_plugin/manifest.json`. Help navigate
+- Can't find manifest.json → Correct path is `[CHOSEN_PATH]/claude-talk-to-figma-mcp/src/claude_mcp_plugin/manifest.json`. Help navigate
+- Error "Expected manifest.api to have type string" → The student selected the wrong manifest.json (probably the one at the plugin root instead of `src/claude_mcp_plugin/`). Point them to the correct path
 - Error on import → Verify the download from Step 1 completed without errors
 - Uses Figma in the browser → Needs the desktop app for development plugins. Download from figma.com/downloads
 
@@ -130,7 +132,7 @@ STOP: Have you run the command and come back with `claude --continue`?
 
 USER: Yes / Done / Ready / [Problem]
 
-ACTION: When the student exited with `/exit`, the socket server from Step 1 was killed (that's normal). Check with `curl -s http://localhost:3055/status`. If it doesn't respond, restart it in Bash with `run_in_background: true` running `cd [CHOSEN_PATH] && bun run socket`. Wait until it responds before continuing.
+ACTION: When the student exited with `/exit`, the socket server from Step 1 was killed (that's normal). Check with `curl -s http://localhost:3055/status`. If it doesn't respond, restart it in Bash with `run_in_background: true` running `cd [CHOSEN_PATH]/claude-talk-to-figma-mcp && bun run socket`. Wait until it responds before continuing.
 
 ## [If MCP command has problems]
 
@@ -301,7 +303,7 @@ Now that you're set up, I want to make sure you can use this on your own wheneve
 
 Every time you want to use Claude with Figma, you need three things:
 
-1. **Socket server running** → Open a terminal → run `npx claude-talk-to-figma-mcp [CHOSEN_PATH]` (or from the plugin folder: `cd [CHOSEN_PATH] && bun run socket`)
+1. **Socket server running** → Open a terminal → run `npx claude-talk-to-figma-mcp [CHOSEN_PATH]` (or from the plugin folder: `cd [CHOSEN_PATH]/claude-talk-to-figma-mcp && bun run socket`)
 2. **Plugin open in Figma** → Plugins → Development → Claude MCP Plugin → Connect
 3. **Connect Claude to the channel** → Copy the plugin code and tell Claude: `Talk to Figma, channel {your-code}`
 
@@ -416,9 +418,10 @@ USER: /sprint-2-3
 - Run `npx claude-talk-to-figma-mcp [PATH]` with Bash `run_in_background: true`
 - This command clones the repo, installs dependencies, builds, and starts the websocket server
 - Verify the server is ready with `curl -s http://localhost:3055/status` — repeat every 5-10 seconds until it responds
-- If npx asks for interactive install confirmation, it may need to run without background first. In that case, run normally, wait for it to complete, and if it blocks the terminal, kill it and restart with `cd [PATH] && bun run socket` in background
+- **Plugin path:** The npx command creates a `claude-talk-to-figma-mcp/` subfolder inside the chosen path. If the student chooses `~`, the plugin ends up at `~/claude-talk-to-figma-mcp/`. All paths to plugin files must include this subfolder
+- If npx asks for interactive install confirmation, it may need to run without background first. In that case, run normally, wait for it to complete, and if it blocks the terminal, kill it and restart with `cd [CHOSEN_PATH]/claude-talk-to-figma-mcp && bun run socket` in background
 - **Server dies on `/exit`:** When the student exits with `/exit` to run `claude mcp add` and returns with `claude --continue`, the socket server is no longer running. It must be restarted before verifying `/mcp` or connecting to Figma
-- If the server goes down during the sprint, restart with: `cd [CHOSEN_PATH] && bun run socket` in Bash with `run_in_background: true`
+- If the server goes down during the sprint, restart with: `cd [CHOSEN_PATH]/claude-talk-to-figma-mcp && bun run socket` in Bash with `run_in_background: true`
 
 ### OS Detection
 - The npx command is cross-platform, no OS-specific adaptation needed

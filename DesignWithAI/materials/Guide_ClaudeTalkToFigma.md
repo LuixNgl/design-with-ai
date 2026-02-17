@@ -26,10 +26,10 @@ Created by **Xúlio Zé** (Claude adaptation) from the original project by **Son
 A single command downloads the plugin, installs dependencies, builds the project, and starts the connection server:
 
 ```bash
-npx claude-talk-to-figma-mcp ~/claude-talk-to-figma-mcp
+npx claude-talk-to-figma-mcp ~
 ```
 
-You can change `~/claude-talk-to-figma-mcp` to whatever path you prefer.
+The command creates a `claude-talk-to-figma-mcp/` subfolder inside the path you specify. With `~`, the plugin ends up at `~/claude-talk-to-figma-mcp/`. You can replace `~` with another path if you prefer.
 
 > **Recommendation:** Save the plugin in your home folder (`~/` on macOS/Linux, `%USERPROFILE%` on Windows). Avoid paths with spaces or folders synced with iCloud/OneDrive, as they can cause problems.
 
@@ -45,9 +45,10 @@ The server is ready when you see something like:
 ### 2. Import the plugin in Figma
 
 1. Open **Figma Desktop** (not the web version)
-2. Menu: **Plugins** → **Development** → **Import plugin from manifest...**
-3. Navigate to: `~/claude-talk-to-figma-mcp/src/claude_mcp_plugin/manifest.json`
-4. Confirm "Claude MCP Plugin" appears
+2. Open or create any Figma Design file (the plugins menu only appears with a document open)
+3. Menu: **Plugins** → **Development** → **Import plugin from manifest...**
+4. Navigate to: `~/claude-talk-to-figma-mcp/src/claude_mcp_plugin/manifest.json`
+5. Confirm "Claude MCP Plugin" appears
 
 > **Note:** You only need to import it the first time. After that it appears directly in the plugin menu.
 
@@ -99,7 +100,7 @@ Every time you want to use Claude with Figma, you need these three steps. The MC
 Open a terminal and run:
 
 ```bash
-npx claude-talk-to-figma-mcp ~/claude-talk-to-figma-mcp
+npx claude-talk-to-figma-mcp ~
 ```
 
 Alternative (if you've already got the plugin downloaded):
@@ -161,6 +162,10 @@ The plugin is under active development. Capabilities expand with each version.
 ### Error "npx: command not found"
 
 Node.js isn't installed. Download and install it from [nodejs.org](https://nodejs.org/) (LTS version). Close and reopen the terminal after installing.
+
+### Error "Expected manifest.api to have type string"
+
+You selected the wrong manifest.json. The correct file is at `src/claude_mcp_plugin/manifest.json` inside the plugin folder (not the manifest.json at the root).
 
 ### Socket server won't start
 
