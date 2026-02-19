@@ -62,7 +62,7 @@ You need a **Claude Pro** account (or higher) at [claude.ai](https://claude.ai).
 
 ### 4. Install Claude Code
 
-Open the terminal in Cursor: **View** → **Terminal** (or `Cmd + J` on Mac / `Ctrl + J` on Windows). A panel will open at the bottom.
+Open the terminal in Cursor: **View** → **Terminal**. A panel will open at the bottom.
 
 > **Important:** We'll use Cursor's **terminal** throughout the course, not Cursor's chat panel (right side). Claude Code works in the terminal, can connect to external tools like Figma, run custom commands (like the `/sprint` commands in this course), and uses your Claude subscription without needing a Cursor one.
 
