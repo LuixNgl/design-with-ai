@@ -14,8 +14,6 @@ USER: Let's go
 
 ## How this course works
 
-This isn't a traditional course. You learn by **doing**, not watching.
-
 I'll guide you step by step, you'll execute the actions, and together we'll build something real. If you have questions at any point, just ask.
 
 Throughout the course, I'll check in to make sure we're on track. Take your time to respond — everyone has their own pace.
