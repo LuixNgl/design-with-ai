@@ -156,19 +156,17 @@ These conflicts aren't problems — they're valuable design input. In the next s
 
 NodRoom also has product analytics in `NodRoom/company-context/ANALYTICS.md` — Amplitude exports with usage metrics, engagement curves, feature adoption, that kind of thing.
 
-Here's a senior move: you now have two layers — what users *said* (interviews) and what users *did* (data). Cross-referencing them doesn't just validate the research, it tells you how *widespread* each problem actually is. The difference between an isolated complaint and a systemic pattern is what makes a design decision defensible.
+Here's a senior move: you now have two layers — what users *said* (interviews) and what users *did* (data). Cross-referencing them tells you how *widespread* each problem actually is — the difference between an isolated complaint and a systemic pattern.
 
-Here's the prompt to do it:
+Here's the prompt:
 
 ```
 Cross-reference the findings in NodRoom/outputs/interview-synthesis.md with the analytics in NodRoom/company-context/ANALYTICS.md. For each problem identified, tell me what the data says about how widespread it actually is.
 ```
 
-Want me to run it? It takes about a minute and adds real depth to what we've just found. Totally optional though — we can go straight to Sprint 1.3.
+STOP: Want me to run it, or shall we move on?
 
-STOP: Run the analytics cross-reference, or move on?
-
-USER: Yes, run it / Skip / Move on
+USER: Yes, run it / Move on
 
 ---
 
