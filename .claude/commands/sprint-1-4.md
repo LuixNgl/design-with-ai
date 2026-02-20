@@ -143,6 +143,7 @@ Question 5: Which colour family do you prefer?
 
 Question 6: Do you have any website or app as a visual reference?
 - No, I trust your judgement
+- Clean component library style (shadcn/ui, Radix) — Accessible, functional, well-structured
 - Yes, I have a reference (specify URL)
 
 [Wait for user responses]
@@ -312,7 +313,8 @@ USER: /sprint-2-1
 - Desktop is recommended (95% of NodRoom users are on desktop), but mobile is valid if they prefer
 - The device choice determines which single screen gets generated — we don't design both in the MVP
 - For meeting tools, "minimal and clean" or "professional and sleek" tend to work well
-- If the user has a web reference, incorporate it in the prompt
+- If the user chooses shadcn/ui / Radix as reference, use it as a **visual style inspiration** in the Art Direction section (clean, accessible, well-structured components) — not as a technical dependency. The generated HTML must remain plain HTML/CSS, never React or JSX.
+- If the user has a custom web reference, incorporate it in the prompt
 
 ### About the design prompt
 - Make sure to include ALL technical requirements for html.to.design:
