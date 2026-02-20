@@ -150,7 +150,39 @@ Let's review what we found.
 
 These conflicts aren't problems — they're valuable design input. In the next sprint we'll look at what the competition does, and that'll help us decide which path to take.
 
-By the way, NodRoom also has product analytics data in `NodRoom/company-context/ANALYTICS.md` — Amplitude exports with usage metrics, engagement curves, feature adoption, that kind of thing. Claude can analyse raw data like this to find patterns and draw conclusions. If you want to try it, ask me after the course.
+---
+
+## Going deeper: matching feedback with data
+
+NodRoom also has product analytics in `NodRoom/company-context/ANALYTICS.md` — Amplitude exports with usage metrics, engagement curves, feature adoption, that kind of thing.
+
+Here's a senior move: you now have two layers — what users *said* (interviews) and what users *did* (data). Cross-referencing them doesn't just validate the research, it tells you how *widespread* each problem actually is. The difference between an isolated complaint and a systemic pattern is what makes a design decision defensible.
+
+Here's the prompt to do it:
+
+```
+Cross-reference the findings in NodRoom/outputs/interview-synthesis.md with the analytics in NodRoom/company-context/ANALYTICS.md. For each problem identified, tell me what the data says about how widespread it actually is.
+```
+
+Want me to run it? It takes about a minute and adds real depth to what we've just found. Totally optional though — we can go straight to Sprint 1.3.
+
+STOP: Run the analytics cross-reference, or move on?
+
+USER: Yes, run it / Skip / Move on
+
+---
+
+[If the student wants to run it]
+
+ACTION: Read `NodRoom/outputs/interview-synthesis.md` and `NodRoom/company-context/ANALYTICS.md`. For each problem identified in the synthesis, assess its scale and frequency based on the usage data. Present the findings clearly, highlighting which problems are isolated and which are systemic.
+
+[After running] Good. Now you can see which findings are isolated complaints and which are patterns backed by data. That's what turns a solid synthesis into a design decision you can defend.
+
+[Continue to the questions STOP]
+
+[If the student wants to skip, go directly to the questions STOP]
+
+---
 
 STOP: Any questions about the findings? You can ask me anything about the interviews, like "what's Marcus's main frustration?" or "what do Sarah and Priya agree on?"
 
@@ -200,6 +232,12 @@ USER: /sprint-1-3
 - When creating the synthesis, DO identify real conflicts between personas (attendance vs. efficiency, AI trust levels)
 - Don't invent data that isn't in the interviews
 - Especially highlight needs related to the meeting experience (the MVP)
+
+### About the analytics cross-reference
+- This step is optional — never push it if the student wants to skip
+- If the student runs it, cross-reference each problem from the synthesis against the ANALYTICS.md data, assessing frequency and scale
+- Frame the output as: which problems are isolated complaints vs. systemic patterns
+- Don't invent metrics — work only with what ANALYTICS.md contains
 
 ### About Markdown preview
 - If the student uses Windows, remind them it's Ctrl instead of Cmd
