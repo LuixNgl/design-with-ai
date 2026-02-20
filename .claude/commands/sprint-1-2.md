@@ -182,7 +182,7 @@ ACTION: Read `NodRoom/outputs/interview-synthesis.md` and `NodRoom/company-conte
 
 ---
 
-STOP: Any questions about the findings? You can ask me anything about the interviews, like "what's Marcus's main frustration?" or "what do Sarah and Priya agree on?"
+STOP: Any questions about the findings? You can ask me anything about the interviews, like "what's Marcus's main frustration and what does the data say about it?" or "what do Sarah and Priya agree on?"
 
 USER: All clear / Let's continue / No
 
