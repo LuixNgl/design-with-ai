@@ -28,8 +28,8 @@ ACTION: Run in Bash (as a single block):
     # Add remote if not configured
     git remote get-url origin 2>/dev/null || git remote add origin https://github.com/LuixNgl/design-with-ai.git
 
-    # Fetch latest changes
-    git fetch origin
+    # Fetch latest changes (shallow clone — faster, no full history needed)
+    git fetch --depth 1 origin
 
     # Apply updates — never touches outputs/
     git checkout FETCH_HEAD -- .claude/ materials/ NodRoom/company-context/ NodRoom/user-interviews/ README.md 2>/dev/null; echo "DONE"
