@@ -34,7 +34,7 @@ Here's the prompt:
 Read outputs/design-prompt.md and generate 3 design proposals in HTML for the NodRoom active meeting view. Each proposal should have a different visual style, meet all technical requirements from the prompt, and be saved in NodRoom/outputs/html-proposals/ as option-1.html, option-2.html, and option-3.html
 ```
 
-**Heads up:** This might take a few minutes — the AI is generating 3 complete proposals with different styles. Cursor will ask permission to create each file. Select **"Allow"** when prompted (or **"Allow All"** to speed things up).
+**Heads up:** This might take a few minutes — the AI is generating 3 complete proposals with different styles. Cursor may ask permission to create each file. Select **"Allow"** when prompted (or **"Allow All"** to speed things up).
 
 STOP: Enter the prompt or tell me to run it.
 
@@ -46,7 +46,9 @@ ACTION: Read `NodRoom/outputs/design-prompt.md` and generate 3 HTML files in `No
 - Each file is a complete proposal of the NodRoom active meeting view
 - Each with a clearly distinct visual style (based on the brief's art direction but with different visual personalities)
 - All meet the technical requirements: pixel perfect, base-8, light+dark mode, WCAG 2.1 AA, tokenised CSS variables, semantic HTML
-- Generate only for the device indicated in the student's prompt (mobile or desktop), not both
+- **Responsive layout:** width 100% of the viewport so it fills the screen when opened in a browser — gives a realistic preview. The fixed width (1440px desktop / 390px mobile) will be applied before importing to Figma
+- **Dark/light toggle:** include a small floating button (bottom-right corner) that switches between `class="dark"` and `class="light"` on `<html>` — the student can test both modes without changing their OS settings
+- Generate only for the device indicated in the student's brief (mobile or desktop), not both
 - Files must be complete HTML with embedded CSS, functional when opened in a browser
 - Names: option-1.html, option-2.html, option-3.html
 - Warn the student before creating each file so they can approve the permission in Cursor
@@ -70,6 +72,8 @@ ACTION: Open the 3 HTML files in the browser using bash open
 Take a moment to look at the 3 options. Pay attention to the layout, colours, typography, and how the meeting experience is presented. If your browser supports dark mode, you can compare that too.
 
 Each proposal is a different interpretation of your brief. All three meet the same technical requirements — the difference is in the visual personality.
+
+Use the **toggle button** in the corner to switch between dark and light modes directly — no need to change your OS settings.
 
 Which one shall we go with? You can:
 - **Pick one** and move on (we'll refine in Figma)
@@ -295,9 +299,12 @@ ACTION: Help:
 
 ## Choose colour mode
 
-Before importing, a quick decision.
+Before importing, we need to prepare the file for Figma.
 
-You've seen your design has both modes: light and dark (based on your OS settings). But html.to.design will only import **one of the two** into Figma.
+So far the proposals have been responsive and with a toggle to switch modes — great for comparing. For the Figma import, two things need to be locked in:
+
+1. **Fixed width** — 1440px (desktop) or 390px (mobile), based on your choice in Sprint 1.4
+2. **Colour mode** — html.to.design imports one at a time
 
 ACTION: Use AskUserQuestion:
 
@@ -307,13 +314,21 @@ Question: Which colour mode do you want to work with in Figma?
 
 [If they choose dark mode]
 
-ACTION: Modify `NodRoom/outputs/html-proposals/final-proposal.html`: add `class="dark"` to the `<html>` element so html.to.design imports dark mode. If it already has `class="light"`, change it to `class="dark"`.
+ACTION: Modify `NodRoom/outputs/html-proposals/final-proposal.html`:
+- Add `class="dark"` to the `<html>` element (or change `class="light"` to `class="dark"`)
+- Remove the dark/light toggle button and its JavaScript
+- Set the design width to the fixed value from the design prompt (1440px for desktop, 390px for mobile)
 
-Done, dark mode set as default for import.
+Done — dark mode set, toggle removed, width locked in.
 
 [If they choose light mode]
 
-ACTION: Modify `NodRoom/outputs/html-proposals/final-proposal.html`: add `class="light"` to the `<html>` element to confirm light mode as default.
+ACTION: Modify `NodRoom/outputs/html-proposals/final-proposal.html`:
+- Add `class="light"` to the `<html>` element
+- Remove the dark/light toggle button and its JavaScript
+- Set the design width to the fixed value from the design prompt (1440px for desktop, 390px for mobile)
+
+Done — light mode set, toggle removed, width locked in.
 
 ---
 
@@ -437,6 +452,8 @@ USER: /sprint-2-2
 - The 3 options must be **visually distinct**, not subtle variations of the same design
 - Generate only for the device indicated in the student's prompt (mobile or desktop) — not both
 - Strictly meet all technical requirements: base-8, CSS variables, accessibility, light+dark mode with `prefers-color-scheme` and class support on `<html>` to override the media query
+- **Responsive layout:** use `width: 100%` so proposals fill the viewport in browser preview. The fixed width is applied later before Figma import
+- **Toggle button:** include a subtle floating button (bottom-right) for dark/light switching. It sets `class="dark"` or `class="light"` on `<html>`. Remove it when preparing `final-proposal.html` for Figma
 - Files must be complete, functional HTML that looks good when opened in a browser
 - Warn before creating each file so the student can approve permissions
 
@@ -461,8 +478,8 @@ USER: /sprint-2-2
 - With recommended settings, plugin imports: auto-layout, variables and local styles, HTML layer names, components (hover and icons), hyperlinks
 - **Created variables** may have generic naming (value-based, not semantic). Normal and improvable later
 - Plugin may create **Text Styles and Colour Styles** in addition to variables
-- Only **one colour mode** imported. Proposals use `prefers-color-scheme` (for browser preview), but before import we add `class="light"` or `class="dark"` to `<html>` to force the chosen mode
-- Ask the student which mode they prefer before import and adjust the class
+- Only **one colour mode** imported. The "Choose colour mode" step handles this: it locks in the mode, removes the toggle button, and sets the fixed width — all before import
+- The toggle button is for browser preview only — always remove it from `final-proposal.html` before importing to Figma
 - What it does NOT import: complete Design System (master components with all variants, documentation)
 - If import is incomplete, HTML might be too long — try simplifying or splitting
 - If student wants manual Figma changes, let them — but gently redirect to Sprint 2.2
