@@ -34,19 +34,19 @@ ACTION: Read `NodRoom/outputs/interview-synthesis.md` and `NodRoom/outputs/compe
 
 Before you make decisions, want to see the template we'll use for the design prompt?
 
-It's at `materials/Template_Design_Prompt.md`. You can open it from the side explorer or ask me to open it.
+It's at `materials/Template_Design_Prompt.md`. Open it from the side explorer on the left, or `Cmd + click` the path (Mac) / `Ctrl + click` (Windows).
 
 One thing you might want to adjust: the template has **Inter** as the default typography. We could change it to an open field so you can choose another font later.
 
-STOP: Shall I open the template so we can review and adjust it?
+STOP: Want to open it and we review it together?
 
-USER: Yes / Open it / No, let's continue
+USER: Yes / Sure / No, let's continue
 
 ---
 
 ## [If they want to review the template]
 
-ACTION: Open the file `materials/Template_Design_Prompt.md` in the editor
+ACTION: Tell the student to open `materials/Template_Design_Prompt.md` from the side explorer or by `Cmd + click` (Mac) / `Ctrl + click` (Windows) on the path. Wait for them to confirm they have it open.
 
 There it is. Look for the typography section — you'll see Inter hardcoded.
 
@@ -207,7 +207,7 @@ USER: Yes / Show me / Let's see
 
 ## [If they want to review]
 
-ACTION: Open `NodRoom/outputs/design-prompt.md` in the editor
+ACTION: Tell the student to open `NodRoom/outputs/design-prompt.md` from the side explorer or by `Cmd + click` (Mac) / `Ctrl + click` (Windows) on the path. Wait for them to confirm they have it open.
 
 Remember: right-click the tab → **Open Preview** for the formatted view.
 

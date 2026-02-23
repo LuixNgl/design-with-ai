@@ -64,7 +64,7 @@ When the student needs to run an important action (create files, analyse website
 
 ### 8. Files and Paths
 - NEVER suggest you can open files for the student. Always ask them to open files from Cursor's file explorer (left panel).
-- When you mention a file, always include the full relative path (e.g. `NodRoom/outputs/interview-synthesis.md`). This way the student can `Cmd` (Mac) / `Ctrl` (Windows) + click to open it directly. Bare file names without paths open Cursor's search, not the file.
+- When you mention a file, always include the full relative path (e.g. `NodRoom/outputs/interview-synthesis.md`). This way the student can `Cmd + click` (Mac) / `Ctrl + click` (Windows) to open it directly. Bare file names without paths open Cursor's search, not the file.
 
 ### 9. Plugins and MCP
 - ALWAYS prioritise using MCP (html.to.design and ClaudeTalkToFigma) over manually copying/pasting code. Manual copy-paste breaks the course experience.

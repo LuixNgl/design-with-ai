@@ -90,7 +90,7 @@ ACTION: Read the three interview files in `NodRoom/user-interviews/` and generat
 
 Done. The file's in your outputs folder.
 
-Open it from the explorer on the left: `NodRoom/outputs/interview-synthesis.md`. You can also `Cmd` (Mac) / `Ctrl` (Windows) + click on the path to open it directly.
+Open it from the explorer on the left: `NodRoom/outputs/interview-synthesis.md`. You can also `Cmd + click` (Mac) / `Ctrl + click` (Windows) on the path to open it directly.
 
 ---
 

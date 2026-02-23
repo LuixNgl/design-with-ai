@@ -117,7 +117,7 @@ USER: Agreed
 ## Available materials
 
 In the left column of Cursor you've got the file explorer. That's where you'll find the course folders, and clicking a file opens it in the main area above this terminal.
-Quick tip: when you see coloured text from me, you can usually `Cmd` (Mac) or `Ctrl` (Windows) + click on it to open that folder, file, or link.
+Quick tip: when you see coloured text from me, you can usually `Cmd + click` (Mac) / `Ctrl + click` (Windows) on it to open that folder, file, or link.
 
 In the `NodRoom/` folder you've got several documents your "team" has prepared:
 
