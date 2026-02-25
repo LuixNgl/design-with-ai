@@ -296,12 +296,9 @@ ACTION: Help:
 
 ## Choose colour mode
 
-Before importing, we need to prepare the file for Figma.
+Before importing, one quick decision.
 
-So far the proposals have been responsive and with a toggle to switch modes — great for comparing. For the Figma import, two things need to be locked in:
-
-1. **Fixed width** — 1440px (desktop) or 390px (mobile), based on your choice in Sprint 1.4
-2. **Colour mode** — html.to.design imports one at a time
+You've been previewing with a toggle — now we need to lock in a single colour mode. html.to.design imports one at a time, so we'll set the chosen mode and strip out the unchosen references and the toggle.
 
 ACTION: Use AskUserQuestion:
 
@@ -313,19 +310,19 @@ Question: Which colour mode do you want to work with in Figma?
 
 ACTION: Modify `NodRoom/outputs/html-proposals/final-proposal.html`:
 - Add `class="dark"` to the `<html>` element (or change `class="light"` to `class="dark"`)
+- Remove the CSS and variables for light mode (the `.light` class rules and `prefers-color-scheme: light` media query if present)
 - Remove the dark/light toggle button and its JavaScript
-- Set the design width to the fixed value from the design prompt (1440px for desktop, 390px for mobile)
 
-Done — dark mode set, toggle removed, width locked in.
+Done — dark mode set, light mode references removed, toggle stripped.
 
 [If they choose light mode]
 
 ACTION: Modify `NodRoom/outputs/html-proposals/final-proposal.html`:
-- Add `class="light"` to the `<html>` element
+- Add `class="light"` to the `<html>` element (or change `class="dark"` to `class="light"`)
+- Remove the CSS and variables for dark mode (the `.dark` class rules and `prefers-color-scheme: dark` media query if present)
 - Remove the dark/light toggle button and its JavaScript
-- Set the design width to the fixed value from the design prompt (1440px for desktop, 390px for mobile)
 
-Done — light mode set, toggle removed, width locked in.
+Done — light mode set, dark mode references removed, toggle stripped.
 
 ---
 
@@ -475,8 +472,9 @@ USER: /sprint-2-2
 - With recommended settings, plugin imports: auto-layout, variables and local styles, HTML layer names, components (hover and icons), hyperlinks
 - **Created variables** may have generic naming (value-based, not semantic). Normal and improvable later
 - Plugin may create **Text Styles and Colour Styles** in addition to variables
-- Only **one colour mode** imported. The "Choose colour mode" step handles this: it locks in the mode, removes the toggle button, and sets the fixed width — all before import
+- Only **one colour mode** imported. The "Choose colour mode" step handles this: it sets the chosen mode class, removes the CSS for the unchosen mode, and strips the toggle — all before import
 - The toggle button is for browser preview only — always remove it from `final-proposal.html` before importing to Figma
+- Do NOT set a fixed width before import — the responsive layout works better with the plugin
 - What it does NOT import: complete Design System (master components with all variants, documentation)
 - If import is incomplete, HTML might be too long — try simplifying or splitting
 - If student wants manual Figma changes, let them — but gently redirect to Sprint 2.2
