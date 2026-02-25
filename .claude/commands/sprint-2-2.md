@@ -106,24 +106,24 @@ ACTION: Diagnose:
 
 ### Step 3: Configure MCP in Claude Code
 
-Same as we configured html.to.design in the previous sprint, now we add this MCP server.
-
-To run the command, same process as with html.to.design:
+Now we add this MCP server to Claude Code.
 
 1. Type `/exit` to close this session
-2. In this terminal, run:
-   `claude mcp add ClaudeTalkToFigma -- npx -p claude-talk-to-figma-mcp@latest claude-talk-to-figma-mcp-server`
-3. Type `claude --continue` to pick up the conversation where we left off
+2. In this terminal, run the following command:
 
-Don't worry, you won't lose anything. `claude --continue` picks up exactly where you left off.
+```bash
+claude mcp add ClaudeTalkToFigma -- npx -p claude-talk-to-figma-mcp@latest claude-talk-to-figma-mcp-server
+```
 
-Once you've done the three steps and you're back here — let me know.
+3. Type `claude --continue` to pick up where we left off
+
+Once you're back — let me know.
 
 STOP: Back with `claude --continue`?
 
 USER: Yes / Done / I'm back / [Problem]
 
-ACTION: When the student exited with `/exit`, the socket server from Step 1 was killed (that's normal). Check with `curl -s http://localhost:3055/status`. If it doesn't respond, restart it in Bash with `run_in_background: true` running `cd [CHOSEN_PATH]/claude-talk-to-figma-mcp && bun run socket`. Wait until it responds before continuing.
+ACTION: When the student returns, the socket server from Step 1 has stopped (expected after `/exit`). Check with `curl -s http://localhost:3055/status`. If it doesn't respond, restart it in Bash with `run_in_background: true` running `cd [CHOSEN_PATH]/claude-talk-to-figma-mcp && bun run socket`. Wait until it responds before continuing.
 
 ## [If MCP command has problems]
 
