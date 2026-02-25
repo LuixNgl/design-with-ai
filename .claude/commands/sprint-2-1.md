@@ -167,7 +167,7 @@ USER: Done / Created / Ready
 
 Good. Now you need the **html.to.design** plugin:
 
-1. Search for it in Figma → Resources → Plugins, or go directly to [html.to.design on the Figma community](https://www.figma.com/community/plugin/1159123024924461424/html-to-design-by-divriots-import-websites-to-figma-designs-web-html-css)
+1. Open **Actions** in Figma: click the icon with multiple shapes (rhombus, circle, square and plus) in the toolbar, or use `Cmd + K` (Mac) / `Ctrl + K` (Windows) → **Plugins & widgets** → search for "html.to.design", or go directly to [html.to.design on the Figma community](https://www.figma.com/community/plugin/1159123024924461424/html-to-design-by-divriots-import-websites-to-figma-designs-web-html-css)
 2. Click **"Try it..."** and select the file you just created
 
 STOP: Got it open?
@@ -177,7 +177,7 @@ USER: Yes / Ready / [Problem]
 ## [If they have trouble with the plugin]
 
 ACTION: Help:
-- Can't find it → Resources (book icon) → Plugins → search "html.to.design" → Run
+- Can't find it → **Actions** (`Cmd + K` (Mac) / `Ctrl + K` (Windows)) → **Plugins & widgets** → search "html.to.design" → Run
 - Won't load → Verify it's a Figma Design file, not FigJam
 - No "Save" button → Might already be installed
 
