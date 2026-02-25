@@ -108,22 +108,11 @@ ACTION: Diagnose:
 
 Same as we configured html.to.design in the previous sprint, now we add this MCP server.
 
-Here's the command:
-
-```bash
-claude mcp add ClaudeTalkToFigma -- npx -p claude-talk-to-figma-mcp@latest claude-talk-to-figma-mcp-server
-```
-
----
-
-To run this command, same process as with html.to.design:
+To run the command, same process as with html.to.design:
 
 1. Type `/exit` to close this session
-2. In the terminal, run:
-
-ACTION: Repeat the exact command here ready to copy and paste:
-`claude mcp add ClaudeTalkToFigma -- npx -p claude-talk-to-figma-mcp@latest claude-talk-to-figma-mcp-server`
-
+2. In this terminal, run:
+   `claude mcp add ClaudeTalkToFigma -- npx -p claude-talk-to-figma-mcp@latest claude-talk-to-figma-mcp-server`
 3. Type `claude --continue` to pick up the conversation where we left off
 
 Don't worry, you won't lose anything. `claude --continue` picks up exactly where you left off.
