@@ -221,22 +221,19 @@ USER: [Plugin URL]
 
 ---
 
-ACTION: The student pastes a URL. Validate it starts with `https://h2d-mcp.divriots.com/` and ends with `/mcp`. If correct, generate the exact command and show it:
+ACTION: The student pastes a URL. Validate it starts with `https://h2d-mcp.divriots.com/` and ends with `/mcp`. If correct, continue to the steps below, embedding the exact command in step 2. If NOT correct: ask if they copied the right URL (first block, "Other" tab) and help them find it.
+
+---
+
+URL confirmed. To set it up, you need to step out of Claude Code briefly and come back:
+
+1. Type `/exit` to close this session
+2. In this terminal, run the following command:
 
 ```
 claude mcp add --transport http html-to-design "[STUDENT_URL]"
 ```
 
-If the format is NOT correct:
-- Ask if they copied the right URL (first block, "Other" tab)
-- Help them find the correct URL in the plugin
-
----
-
-To run this command, you need to step out of Claude Code briefly and come back:
-
-1. Type `/exit` to close this session
-2. In the terminal, run the command: [repeat exact command with the student's URL]
 3. Type `claude --continue` to pick up the conversation where we left off
 
 Don't worry, you won't lose anything. `claude --continue` picks up exactly where you left off.
