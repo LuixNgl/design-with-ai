@@ -117,9 +117,11 @@ To run the command, same process as with html.to.design:
 
 Don't worry, you won't lose anything. `claude --continue` picks up exactly where you left off.
 
-STOP: Have you run the command and come back with `claude --continue`?
+Once you've done the three steps and you're back here — let me know.
 
-USER: Yes / Done / Ready / [Problem]
+STOP: Back with `claude --continue`?
+
+USER: Yes / Done / I'm back / [Problem]
 
 ACTION: When the student exited with `/exit`, the socket server from Step 1 was killed (that's normal). Check with `curl -s http://localhost:3055/status`. If it doesn't respond, restart it in Bash with `run_in_background: true` running `cd [CHOSEN_PATH]/claude-talk-to-figma-mcp && bun run socket`. Wait until it responds before continuing.
 

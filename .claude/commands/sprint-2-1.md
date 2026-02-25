@@ -238,9 +238,11 @@ claude mcp add --transport http html-to-design "[STUDENT_URL]"
 
 Don't worry, you won't lose anything. `claude --continue` picks up exactly where you left off.
 
-STOP: Have you run the command and come back with `claude --continue`?
+Once you've done the three steps and you're back here — let me know.
 
-USER: Yes / Done / Ready / [Problem]
+STOP: Back with `claude --continue`?
+
+USER: Yes / Done / I'm back / [Problem]
 
 ## [If they have trouble with the MCP command]
 
