@@ -168,7 +168,7 @@ USER: Done / Created / Ready
 Good. Now you need the **html.to.design** plugin:
 
 1. Open **Actions** in Figma: click the icon with multiple shapes (rhombus, circle, square and plus) in the toolbar, or use `Cmd + K` (Mac) / `Ctrl + K` (Windows) → **Plugins & widgets** → search for "html.to.design", or go directly to [html.to.design on the Figma community](https://www.figma.com/community/plugin/1159123024924461424/html-to-design-by-divriots-import-websites-to-figma-designs-web-html-css)
-2. Click **"Try it..."** and select the file you just created
+2. Open it. Since you already have the NodRoom file open in Figma, it will load directly there
 
 STOP: Got it open?
 
