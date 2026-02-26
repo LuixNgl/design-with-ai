@@ -144,7 +144,7 @@ Now I need you to do three things:
 
 **3.** Paste me the **channel code** from the plugin.
 
-[If plugin shows "Disconnected from server" on Connect → socket server may not have started properly. Verify with `curl -s http://localhost:3055/status`. Retry with `npx claude-talk-to-figma-mcp [PLUGIN_PATH]` in background. If still failing, as last resort ask student: "Type `/exit`, then run the server command, then `claude --continue`" and confirm terminal restart.]
+[If plugin shows "Disconnected from server" on Connect → socket server may not have started properly. Verify with `curl -s http://localhost:3055/status`. Retry with `npx claude-talk-to-figma-mcp [PLUGIN_PATH]` in background. If still failing, as last resort tell student: "Quick fix: type `/exit`, then in this same terminal run `npx claude-talk-to-figma-mcp [PLUGIN_PATH]` (same path from sprint 2.2), then `claude --continue`. Let me know when you're back."]
 
 STOP: Paste me the channel code.
 
