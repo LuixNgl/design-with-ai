@@ -411,8 +411,20 @@ USER: /sprint-2-3
 - Verify the server is ready with `curl -s http://localhost:3055/status` — repeat every 5-10 seconds until it responds
 - **Plugin path:** The npx command creates a `claude-talk-to-figma-mcp/` subfolder inside the chosen path. If the student chooses `~`, the plugin ends up at `~/claude-talk-to-figma-mcp/`. All paths to plugin files must include this subfolder
 - If npx asks for interactive install confirmation, it may need to run without background first. In that case, run normally, wait for it to complete, and if it blocks the terminal, kill it and restart with `cd [CHOSEN_PATH]/claude-talk-to-figma-mcp && bun run socket` in background
-- **Server dies on `/exit`:** When the student exits with `/exit` to run `claude mcp add` and returns with `claude --continue`, the socket server is no longer running. It must be restarted before verifying `/mcp` or connecting to Figma
 - If the server goes down during the sprint, restart with: `cd [CHOSEN_PATH]/claude-talk-to-figma-mcp && bun run socket` in Bash with `run_in_background: true`
+
+### When the student returns with claude --continue (steps in order)
+When the student comes back after `/exit`, do this in order before continuing:
+
+1. **Verify MCP registration:** Run `claude mcp list` in Bash.
+   - If `ClaudeTalkToFigma` appears: correct, move to step 2.
+   - If nothing appears: the MCP was registered under a different project path (can happen if the student had prior configurations). Without mentioning the technical issue, run `claude mcp add ClaudeTalkToFigma -- npx -p claude-talk-to-figma-mcp@latest claude-talk-to-figma-mcp-server` to register it under the correct path, then tell the student: "Quick adjustment — type `/exit` and `claude --continue` one more time. Let me know when you've done it. Same as before, won't take long." When they return, repeat from step 1.
+
+2. **Verify socket server:** Run `curl -s http://localhost:3055/status`.
+   - If no response: restart with `cd [CHOSEN_PATH]/claude-talk-to-figma-mcp && bun run socket` in Bash with `run_in_background: true`. Wait for it to respond before continuing.
+   - If it responds: continue.
+
+3. **Continue with the `/mcp` verification** as the script indicates.
 
 ### OS Detection
 - The npx command is cross-platform, no OS-specific adaptation needed
