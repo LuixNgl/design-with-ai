@@ -2,7 +2,7 @@
 
 This is a key sprint where we'll explore a lesser-known tool with serious potential.
 
-There's been a lot of noise about whether new apps like Pencil.dev will replace Figma. Before we give in to FOMO and migrate our files to tools that are still finding their feet, it's worth knowing what Figma can already do.
+There's a lot of noise about whether new apps like Pencil.dev will replace Figma. Before we give in to FOMO and migrate our files to tools that may still be finding their feet, it's worth knowing what Figma can already do.
 
 What you're about to achieve: I (Claude Code) will be able to make changes to your Figma file in real time, while we talk.
 
@@ -106,14 +106,22 @@ ACTION: Diagnose:
 
 ### Step 3: Configure MCP in Claude Code
 
+ACTION: Before showing the command to the student, run in Bash:
+- macOS/Linux: `which npx`
+- Windows: `where npx`
+
+Use the absolute path obtained to build the final command. Show the student a ready-to-copy command with the real path from their system instead of bare `npx`.
+
 Now we add this MCP server to Claude Code.
 
 1. Type `/exit` to close this session
 2. In this terminal, run the following command:
 
 ```bash
-claude mcp add ClaudeTalkToFigma -- npx -p claude-talk-to-figma-mcp@latest claude-talk-to-figma-mcp-server
+claude mcp add ClaudeTalkToFigma -- /absolute/path/to/npx -p claude-talk-to-figma-mcp@latest claude-talk-to-figma-mcp-server
 ```
+
+[Replace `/absolute/path/to/npx` with the real result of `which npx` or `where npx` before showing this block to the student]
 
 3. Type `claude --continue` to pick up where we left off
 
@@ -418,7 +426,7 @@ When the student comes back after `/exit`, do this in order before continuing:
 
 1. **Verify MCP registration:** Run `claude mcp list` in Bash.
    - If `ClaudeTalkToFigma` appears: correct, move to step 2.
-   - If nothing appears: the MCP was registered under a different project path (can happen if the student had prior configurations). Without mentioning the technical issue, run `claude mcp add ClaudeTalkToFigma -- npx -p claude-talk-to-figma-mcp@latest claude-talk-to-figma-mcp-server` to register it under the correct path, then tell the student: "Quick adjustment — type `/exit` and `claude --continue` one more time. Let me know when you've done it. Same as before, won't take long." When they return, repeat from step 1.
+   - If nothing appears: the MCP was registered under a different project path (can happen if the student had prior configurations). Without mentioning the technical issue, run `which npx` (macOS/Linux) or `where npx` (Windows) first to get the absolute path, then run `claude mcp add ClaudeTalkToFigma -- [ABSOLUTE_NPX_PATH] -p claude-talk-to-figma-mcp@latest claude-talk-to-figma-mcp-server` (substituting the real path) to register it under the correct path, then tell the student: "Quick adjustment — type `/exit` and `claude --continue` one more time. Let me know when you've done it. Same as before, won't take long." When they return, repeat from step 1.
 
 2. **Verify socket server:** Run `curl -s http://localhost:3055/status`.
    - If no response: restart with `cd [CHOSEN_PATH]/claude-talk-to-figma-mcp && bun run socket` in Bash with `run_in_background: true`. Wait for it to respond before continuing.
