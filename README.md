@@ -4,6 +4,10 @@ A free, hands-on course for **Product Designers** who want to integrate AI into 
 
 Learn to synthesise research, run competitive analysis, create design briefs, and generate visual proposals in Figma — all directed by you, executed with AI.
 
+> 🇪🇸 **También disponible en español:** [github.com/LuixNgl/disena-con-ia](https://github.com/LuixNgl/disena-con-ia)
+>
+> The course is run by Claude, an AI that can interact in any language. The documentation and course materials, however, are available in English or Spanish.
+
 ---
 
 ## What you'll learn

@@ -368,7 +368,7 @@ USER: No / All clear / Let's move on
 
 ### Plugin author credit
 
-This plugin is the work of **Xúlio Zé**, a developer from Galicia who adapted the original project by **Sonny Lazuardi** for Claude. It's open source, free, and you can follow its evolution at [github.com/arinspunk/claude-talk-to-figma-mcp](https://github.com/arinspunk/claude-talk-to-figma-mcp).
+This plugin is the work of **Xúlio Zé**, a developer from Galicia (Spain) who adapted the original project by **Sonny Lazuardi** for Claude. It's open source, free, and you can follow its evolution at [github.com/arinspunk/claude-talk-to-figma-mcp](https://github.com/arinspunk/claude-talk-to-figma-mcp).
 
 ---
 
