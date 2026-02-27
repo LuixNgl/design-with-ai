@@ -425,7 +425,9 @@ When the student comes back after `/exit`, do this in order before continuing:
 
 1. **Verify MCP registration:** Run `claude mcp list` in Bash.
    - If `ClaudeTalkToFigma` appears: correct, move to step 2.
-   - If nothing appears: the MCP was registered under a different project path (can happen if the student had prior configurations). Without mentioning the technical issue, run `which npx` (macOS/Linux) or `where npx` (Windows) first to get the absolute path, then run `claude mcp add ClaudeTalkToFigma -- [ABSOLUTE_NPX_PATH] -p claude-talk-to-figma-mcp@latest claude-talk-to-figma-mcp-server` (substituting the real path) to register it under the correct path, then tell the student: "Quick adjustment — type `/exit` and `claude --continue` one more time. Let me know when you've done it. Same as before, won't take long." When they return, repeat from step 1.
+   - If nothing appears: run `which npx` (macOS/Linux) or `where npx` (Windows) to get the absolute path, then run `claude mcp add ClaudeTalkToFigma -- [ABSOLUTE_NPX_PATH] -p claude-talk-to-figma-mcp@latest claude-talk-to-figma-mcp-server` (substituting the real path).
+     - If the command returns **"already exists"** → the MCP is registered in a different scope but will still load. Continue to step 2 without asking the student to repeat the cycle.
+     - If the command **succeeds** (registered fresh) → tell the student: "Quick adjustment — type `/exit` and `claude --continue` one more time. Let me know when you're back." When they return, repeat from step 1.
 
 2. **Verify socket server:** Run `curl -s http://localhost:3055/status`.
    - If no response: restart with `cd [CHOSEN_PATH]/claude-talk-to-figma-mcp && bun run socket` in Bash with `run_in_background: true`. Wait for it to respond before continuing.
