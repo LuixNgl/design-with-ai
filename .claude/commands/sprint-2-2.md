@@ -81,7 +81,7 @@ ACTION: Diagnose:
 Now the Figma part. This plugin isn't in the Figma store — that's why we downloaded it. Importing is straightforward:
 
 1. Open **Figma Desktop** (important: the desktop app, not the web version)
-2. Open or create any Figma Design file (the plugins menu only appears with a document open)
+2. Make sure your **NodRoom** file from Sprint 2.1 is open — the Plugins menu only appears with a document open
 3. Menu: **Plugins** → **Development** → **Import plugin from manifest...**
 4. Navigate to the plugin folder and select the file (careful — don't pick the first `manifest.json` you find):
    `[CHOSEN_PATH]/claude-talk-to-figma-mcp/src/claude_mcp_plugin/manifest.json`
@@ -125,9 +125,9 @@ claude mcp add ClaudeTalkToFigma -- /absolute/path/to/npx -p claude-talk-to-figm
 
 3. Type `claude --continue` to pick up where we left off
 
-Once you're back — let me know.
+Once you've run `claude --continue` and you're back, let me know here.
 
-STOP: Back with `claude --continue`?
+STOP: Let me know when you're back with `claude --continue`.
 
 USER: Yes / Done / I'm back / [Problem]
 
@@ -161,10 +161,9 @@ ACTION: Diagnose:
 
 ### Step 4: Connect to Figma
 
-Now open your **NodRoom** file in Figma (the one you created in Sprint 2.1).
+Your **NodRoom** file should already be open in Figma. You may still have the Development plugins list open from Step 2 — either way:
 
-To run the plugin:
-1. In Figma: **Plugins** → **Development** → **Claude MCP Plugin** → **Run**
+1. **Plugins** → **Development** → **Claude MCP Plugin** → **Run**
 2. Click **"Connect"** in the plugin panel if that button is active (normally connected by default)
 3. A **channel code** will appear (something like `v4f3uiqq`)
 4. Copy it and paste it here
