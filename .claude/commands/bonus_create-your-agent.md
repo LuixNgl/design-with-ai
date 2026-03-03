@@ -270,9 +270,20 @@ ACTION: Create the templates the student chooses. Don't create all of them — o
 
 ---
 
-## Section 6: Custom commands (optional)
+## Section 6: Commands and Skills (optional)
 
-Offer to create commands in `.claude/commands/` for frequent tasks. Each command is a .md file with Claude instructions, invokable with `/command-name`.
+Offer to create commands for frequent tasks, invokable with `/name`.
+
+Before creating, briefly explain the difference:
+
+> Two options:
+> - **Agent commands** (`.claude/commands/`): only work when you open this folder in Cursor. Great for tasks specific to this project.
+> - **Personal Skills** (`~/.claude/skills/`): work in any folder you open with Claude Code. Great for tasks you repeat across all your work.
+
+ACTION: Ask which they prefer:
+- Just in this agent (project commands)
+- Across all my projects (personal Skill)
+- Both
 
 Examples per scope:
 - `/stakeholder-update` — Draft stakeholder communication
@@ -282,9 +293,9 @@ Examples per scope:
 - `/interview-synthesis` — Synthesise a user interview
 - `/user-test` — Prepare a usability test
 
-ACTION: Create the commands the student chooses. Each command should have clear instructions for Claude about what to do, what to ask, and where to save the result.
+ACTION: Create the commands or Skills the student chooses. Each should have clear instructions about what to do, what to ask, and where to save the result.
 
-[If they don't want commands, skip. Mention they can create them later.]
+[If they don't want any, skip. Mention they can create them later.]
 
 ---
 
@@ -324,6 +335,17 @@ Remind how to use it:
 - Always include the self-improvement section. It's the mechanism that makes the agent more useful over time
 - Respect the communication style the student chooses (formal, casual, neutral)
 - If the student doesn't know what to put, propose something based on what you've learned during the conversation
+
+### About commands and Skills
+- **Project commands** (`.claude/commands/name.md`): a .md file with instructions. No frontmatter needed.
+- **Personal Skills** (`~/.claude/skills/skill-name/SKILL.md`): same content but in its own folder under `~/.claude/skills/`. Add minimal YAML frontmatter:
+  ```yaml
+  ---
+  name: skill-name
+  description: What it does and when to use it. Claude activates it automatically if the context matches.
+  ---
+  ```
+- If the student wants both, create both with the same content.
 
 ### About the structure
 - Location is asked in Section 2. Default is next to DesignWithAI, but respect their preference

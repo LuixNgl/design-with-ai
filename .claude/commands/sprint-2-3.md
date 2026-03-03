@@ -299,6 +299,8 @@ Type `/bonus_create-your-agent` whenever you want and I'll guide you step by ste
 
 It's an extra course gift: setting up your own agent is much simpler now because you've already got the tools installed and know how they work.
 
+Worth knowing: the sprint commands you've been using throughout the course are exactly what Anthropic now calls [Skills](https://claude.ai/skills). They've unified the concept and extended it across all platforms. Your agent can create its own.
+
 And it doesn't need to be perfect: your agent is designed to improve with you. If you ask it for something it doesn't have context for, it'll ask you for the information it needs.
 
 STOP: Thanks for completing "Design with AI". Now, go design.
